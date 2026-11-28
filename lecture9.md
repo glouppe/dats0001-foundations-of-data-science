@@ -347,14 +347,6 @@ Maximizing the expected ELBO in both $\varphi$ and $\theta$ is variational EM. T
 
 ---
 
-class: middle
-
-## Beyond the ELBO
-
-VI, amortized or not, evaluates the density $p(\mathbf{x}, \mathbf{z})$ inside the ELBO. When the model is a simulator that can be run but not evaluated, the KL divergence is taken the other way. This is simulation-based inference.
-
----
-
 class: end-slide, center
 count: false
 
