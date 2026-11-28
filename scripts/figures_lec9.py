@@ -32,6 +32,7 @@ BLUE = "#0173b2"
 ORANGE = "#de8f05"
 GREEN = "#029e73"
 W = 6.4
+S = W * 45 / 70             # side of a single square plot, shown at .width-45
 
 plt.rcParams.update({"font.size": 12, "legend.fontsize": 10, "axes.titlesize": 12,
                      "text.color": GREY, "axes.labelcolor": GREY,
@@ -42,6 +43,8 @@ plt.rcParams.update({"font.size": 12, "legend.fontsize": 10, "axes.titlesize": 1
 def tidy(ax):
     for side in ("right", "top"):
         ax.spines[side].set_visible(False)
+    if ax.get_aspect() == "auto":
+        ax.set_box_aspect(1)                                     # square panels throughout
 
 
 def save(fig, name):
@@ -84,7 +87,7 @@ def kl_directions():
         return np.sum(q * (np.log(q + 1e-300) - np.log(p + 1e-300))) * dz
 
     m, log_s = minimize(reverse, [1., 0.], method="Nelder-Mead").x
-    fig, ax = plt.subplots(figsize=(W, 2.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(S, S), dpi=200)
     ax.fill_between(zs, p, color=LIGHT, lw=0, label=r"$p$")
     ax.plot(zs, norm.pdf(zs, mean, sd), color=ORANGE, lw=1.8,
             label=r"$\arg\min_q \, \mathrm{KL}(p \,\|\, q)$")
@@ -94,7 +97,8 @@ def kl_directions():
     ax.set_xticks([])
     ax.set_yticks([])
     ax.set_xlim(-5.5, 6)
-    ax.legend(frameon=False, loc="upper right")
+    ax.set_ylim(0, .85)
+    ax.legend(frameon=False, loc="upper left")
     tidy(ax)
     fig.tight_layout()
     save(fig, "kl-directions.png")
@@ -106,19 +110,19 @@ def variational_family():
     """The family Q as a region of the space of distributions over z, the posterior outside it,
     and level sets of the KL divergence to the posterior (circles, schematically). Gradient
     steps on phi move q from q(z; phi_0) to q(z; phi*), where a level set touches Q."""
-    centre, a, b = np.array([-.6, 0.]), 1.7, .95
-    post = np.array([1.9, .5])
+    centre, a, b = np.array([-.7, -.3]), 1.5, 1.3
+    post = np.array([1.55, 1.15])
     ts = np.linspace(0, 2 * np.pi, 2000)
     rim = centre + np.column_stack([a * np.cos(ts), b * np.sin(ts)])
     star = rim[np.argmin(np.linalg.norm(rim - post, axis=1))]
     d = np.linalg.norm(star - post)
-    fig, ax = plt.subplots(figsize=(W, 2.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(S, .8 * S), dpi=200)        # a sketch, kept low
     for k, r in enumerate([d, d + .45, d + .9]):
         ax.add_patch(plt.Circle(post, r, facecolor="none", edgecolor=ORANGE, lw=1.,
                                 ls=(0, (3, 2)), alpha=1 - .3 * k))
     ax.add_patch(Ellipse(centre, 2 * a, 2 * b, facecolor=BLUE, alpha=.12, lw=0))
     ax.add_patch(Ellipse(centre, 2 * a, 2 * b, facecolor="none", edgecolor=BLUE, lw=1.4))
-    ax.text(centre[0] - .95 * a, centre[1] + .75 * b, r"$\mathcal{Q}$", color=BLUE, fontsize=16)
+    ax.text(centre[0] - .95 * a, centre[1] + .75 * b, r"$\mathcal{Q}$", color=BLUE)
     start = np.array([-1.7, -.45])
     control = star - 1.2 * (post - star) / d                  # arrive along the gradient
     w = np.linspace(0, 1, 100)[:, None]
@@ -127,11 +131,11 @@ def variational_family():
     ax.plot(*start, "o", color=BLUE, ms=5, mfc="white")
     ax.text(*(start + [0, .14]), r"$q(\mathbf{z}; \phi_0)$", color=BLUE, ha="center", va="bottom")
     ax.plot(*star, "o", color=BLUE, ms=7)
-    ax.text(*(star + [-.08, .1]), r"$q(\mathbf{z}; \phi^*)$", color=BLUE, ha="right", va="bottom")
+    ax.text(*(star + [-.12, -.05]), r"$q(\mathbf{z}; \phi^*)$", color=BLUE, ha="right", va="top")
     ax.plot(*post, "o", color=GREY, ms=7)
     ax.text(*(post + [.12, .12]), r"$p(\mathbf{z} \mid \mathbf{x})$", color=GREY)
-    ax.set_xlim(-2.6, 3.4)
-    ax.set_ylim(-1.45, 1.45)
+    ax.set_xlim(-2.3, 3.3)
+    ax.set_ylim(-1.75, 2.73)
     ax.set_aspect("equal")
     ax.set_axis_off()
     fig.tight_layout()
@@ -154,8 +158,7 @@ def mean_field():
     cov = np.array([[1., .9], [.9, 1.]])
     precision = np.linalg.inv(cov)
     q = np.diag(1 / np.diag(precision))
-    side = W * 45 / 70                                       # square, shown at .width-45
-    fig, ax = plt.subplots(figsize=(side, side), dpi=200)
+    fig, ax = plt.subplots(figsize=(S, S), dpi=200)
     gaussian_ellipse(ax, cov, GREY, r"posterior $p(\mathbf{z} \mid \mathbf{x})$")
     gaussian_ellipse(ax, q, BLUE, r"mean field $q(z_1) \, q(z_2)$")
     ax.set_aspect("equal")
@@ -181,8 +184,7 @@ def change_of_variables():
     f = lambda u: u + .8 * np.tanh(2 * u)
     df = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
     us = np.linspace(-3, 3, 1000)
-    side = W * 45 / 70                                       # square, shown at .width-45
-    fig = plt.figure(figsize=(side, side), dpi=200)
+    fig = plt.figure(figsize=(S, S), dpi=200)
     grid = fig.add_gridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
                             wspace=.05, hspace=.08)
     curve = fig.add_subplot(grid[0, 1])
@@ -208,6 +210,7 @@ def change_of_variables():
     left.text(.43, f(2.6), r"$p(\zeta)$", color=BLUE)
     for ax in (curve, below, left):
         tidy(ax)
+        ax.set_box_aspect(None)                                  # the gridspec sets the layout
     curve.tick_params(labelbottom=False, labelleft=False)
     below.set_yticks([])
     left.set_xticks([])
@@ -230,7 +233,7 @@ def change_of_variables_2d():
     f = lambda u1, u2: (u1 + .35 * np.sin(1.3 * u2), u2 + .25 * u1 ** 2)
     def jac(u1, u2):
         return np.array([[1., .35 * 1.3 * np.cos(1.3 * u2)], [.5 * u1, 1.]])
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.8), dpi=200)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)
     ticks = np.linspace(-2, 2, 9)
     t = np.linspace(-2, 2, 200)
     for c in ticks:
@@ -273,7 +276,7 @@ def normalizing_flow():
     d0 = norm.pdf(z0)
     z1, d1 = f1(z0), d0 / df1(z0)
     z2, d2 = f2(z1), d1 / df2(z1)
-    fig, axes = plt.subplots(1, 3, figsize=(W, 2.2), dpi=200, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(W, W / 3 + .3), dpi=200, sharey=True)
     for ax, (z, d), title in zip(axes, [(z0, d0), (z1, d1), (z2, d2)],
                                  [r"$p(z_0)$", r"$q(z_1)$, $z_1 = g_1(z_0)$", r"$q(z_2)$, $z_2 = g_2(z_1)$"]):
         ax.fill_between(z, d, color=BLUE, alpha=.25, lw=0)
@@ -292,7 +295,7 @@ def advi_transform():
     from scipy.stats import gamma
     zetas = np.linspace(-4, 3, 3001)
     zs = np.linspace(1e-3, 7, 2000)
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.6), dpi=200)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)
     left.fill_between(zs, gamma.pdf(zs, 2.), color=LIGHT, lw=0)
     left.plot(zs, gamma.pdf(zs, 2.), color=GREY, lw=1.4)
     left.set_xlabel(r"$z > 0$")
@@ -352,6 +355,8 @@ def projectile_axes(ax):
     ax.set_ylabel(r"$\alpha$ (rad)")
     ax.set_xlim(0, V_MAX)
     ax.set_ylim(0, A_MAX)
+    ax.set_xticks([0, 5, 10])
+    ax.set_yticks([0, .5, 1, 1.5])
     tidy(ax)
 
 
@@ -362,8 +367,7 @@ def projectile_setup():
     post = mcmc_projectile(x_obs)
     print("  projectile: x_obs %.2f m, %d MCMC draws" % (x_obs, len(post)))
     rng = np.random.default_rng(0)
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.8), dpi=200,
-                                      gridspec_kw=dict(width_ratios=[1.3, 1]))
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)
     for v, alpha in post[rng.choice(len(post), 40, replace=False)]:
         left.plot(*flight(v, alpha), color=BLUE, lw=.8, alpha=.5)
     left.plot([x_obs], [0], "o", color=ORANGE, ms=6, zorder=3)
@@ -390,11 +394,13 @@ def projectile_zeta():
     post = post[np.random.default_rng(0).choice(len(post), 4000, replace=False)]
     zeta = np.column_stack([np.log(post[:, 0] / (V_MAX - post[:, 0])),
                             np.log(post[:, 1] / (A_MAX - post[:, 1]))])
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.8), dpi=200)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)
     left.scatter(*post.T, s=3, color=GREY, lw=0, alpha=.4)
     projectile_axes(left)
     left.set_title(r"$(v, \alpha)$")
     right.scatter(*zeta.T, s=3, color=GREY, lw=0, alpha=.4)
+    right.set_xticks([0, 4, 8])
+    right.set_yticks([-10, -5, 0])
     right.set_xlabel(r"$\zeta_1$")
     right.set_ylabel(r"$\zeta_2$")
     right.set_title(r"$\boldsymbol{\zeta} = T(v, \alpha)$")
@@ -462,11 +468,11 @@ def advi_projectile():
         fits[name] = to_theta(np.asarray(params["mu"]) + eps @ L.T)
     post = post[np.random.default_rng(0).choice(len(post), 4000, replace=False)]
     for name, q in fits.items():
-        fig, ax = plt.subplots(figsize=(W, 2.8), dpi=200)
+        fig, ax = plt.subplots(figsize=(S, S), dpi=200)
         ax.scatter(*post.T, s=3, color=LIGHT, lw=0, label=r"MCMC, $p(v, \alpha \mid x_\mathrm{obs})$")
         ax.scatter(*q.T, s=3, color=BLUE, lw=0, alpha=.5, label=name + r" Gaussian, $q(v, \alpha)$")
         projectile_axes(ax)
-        ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(.5, 1), ncol=2, markerscale=3)
+        ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1), markerscale=3)
         fig.tight_layout()
         save(fig, "projectile-%s.png" % name.replace(" ", "-"))
 
@@ -521,7 +527,7 @@ def amortized_flow(xs=(2., 4., 6.)):
     final = float(np.mean([elbo(params, k) for k in jax.random.split(jax.random.PRNGKey(9), 20)]))
     print("  amortized flow: ELBO %.3f" % final)
 
-    fig, axes = plt.subplots(1, len(xs), figsize=(W, 2.4), dpi=200, sharey=True)
+    fig, axes = plt.subplots(1, len(xs), figsize=(W, W / 3 + .5), dpi=200, sharey=True)
     for ax, x in zip(axes, xs):
         post = mcmc_projectile(x, steps=4000)
         z0 = np.random.default_rng(0).standard_normal((2000, 2))

@@ -57,7 +57,7 @@ class: middle
 
 The KL divergence is not symmetric. The .bold[forward] divergence $\text{KL}(p(\mathbf{z} \mid \mathbf{x}) \\| q(\mathbf{z}))$ is an expectation over the posterior, so it would need samples of the posterior. VI minimizes the .bold[reverse] divergence $\text{KL}(q(\mathbf{z}) \\| p(\mathbf{z} \mid \mathbf{x}))$, an expectation over $q$.
 
-.center.width-70[![](figures/lec9/kl-directions.png)]
+.center.width-45[![](figures/lec9/kl-directions.png)]
 
 .center[The Gaussian closest to a two-mode $p$ in each direction. <br>The forward divergence covers both modes; the reverse one settles on one.]
 
@@ -83,12 +83,10 @@ class: middle
 
 ## Variational family
 
-The family is indexed by .bold[variational parameters] $\phi$,
-$$\mathcal{Q} = \\{ q(\mathbf{z}; \phi) : \phi \in \Phi \\},$$
-and VI maximizes the ELBO over them,
+The family $\mathcal{Q} = \\{ q(\mathbf{z}; \phi) : \phi \in \Phi \\}$ is indexed by .bold[variational parameters] $\phi$, and VI maximizes the ELBO over them,
 $$\phi^\* = \arg\max\_\phi \mathcal{L}(\phi), \qquad \mathcal{L}(\phi) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z}; \phi)\right].$$
 
-.center.width-70[![](figures/lec9/variational-family.png)]
+.center.width-45[![](figures/lec9/variational-family.png)]
 
 .center[The optimum is where a level set of $\text{KL}(q \\| p(\mathbf{z} \mid \mathbf{x}))$ (dashed) touches $\mathcal{Q}$. <br>If $p(\mathbf{z} \mid \mathbf{x}) \in \mathcal{Q}$, the optimum is the posterior itself.]
 
@@ -194,6 +192,12 @@ with $J\_T$ the Jacobian of $T$. A linear map scales volumes by the absolute val
 
 .center.width-70[![](figures/lec9/change-of-variables-2d.png)]
 
+.center[A small square of volume $dV$, and its image under $T$, close to the parallelogram <br>spanned by the Jacobian (dashed).]
+
+---
+
+class: middle
+
 Both regions carry the same mass, $p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right| dV = p(\mathbf{z}) \, dV$. This gives the .bold[change of variables] theorem,
 $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1} \quad \Leftrightarrow \quad p(\mathbf{z}) = p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right|, \qquad \mathbf{z} = T^{-1}(\boldsymbol{\zeta}).$$
 
@@ -218,6 +222,10 @@ $$\begin{aligned}
 &\log p(x, T^{-1}(\boldsymbol{\zeta})) + \log \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right| \\\\
 &= \log p(x, v, \alpha) + \log\left[10 \, \sigma'(\zeta\_1)\right] + \log\left[\frac{\pi}{2} \sigma'(\zeta\_2)\right].
 \end{aligned}$$
+
+---
+
+class: middle
 
 .center.width-70[![](figures/lec9/projectile-zeta.png)]
 
@@ -258,7 +266,7 @@ class: middle
 
 .italic[Example.] ADVI on the projectile, with a mean-field Gaussian in $\boldsymbol{\zeta}$.
 
-.center.width-70[![](figures/lec9/projectile-mean-field.png)]
+.center.width-45[![](figures/lec9/projectile-mean-field.png)]
 
 .center[It covers only the middle of the ridge, <br>and misses how $v$ and $\alpha$ vary together along it.]
 
@@ -268,7 +276,7 @@ class: middle
 
 .italic[Example.] ADVI on the projectile, with a full-rank Gaussian in $\boldsymbol{\zeta}$.
 
-.center.width-70[![](figures/lec9/projectile-full-rank.png)]
+.center.width-45[![](figures/lec9/projectile-full-rank.png)]
 
 .center[The full-rank Gaussian tilts with the ridge, slightly, but cannot follow its curve. <br>It also covers only the middle.]
 
