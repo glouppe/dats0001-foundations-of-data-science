@@ -300,7 +300,9 @@ With $N$ observations $\mathbf{x}\_i$, each with its own latent variables $\math
 
 .bold[Amortized] VI instead trains one network $f(\mathbf{x}; \varphi)$ that maps any observation to the parameters of its variational distribution,
 $$q(\mathbf{z}\_i \mid \mathbf{x}\_i; \varphi) = q(\mathbf{z}\_i \mid f(\mathbf{x}\_i; \varphi)).$$
-Once trained, the variational distribution of a new observation costs one pass through the network.
+The network is trained by maximizing the expected ELBO over observations,
+$$\varphi^\* = \arg\max\_\varphi \mathbb{E}\_{p(\mathbf{x})}\left[\mathbb{E}\_{q(\mathbf{z} \mid \mathbf{x}; \varphi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z} \mid \mathbf{x}; \varphi)\right]\right],$$
+estimated by averaging over the observations $\mathbf{x}\_1, \ldots, \mathbf{x}\_N$. Once trained, the variational distribution of a new observation costs one pass through the network.
 
 ---
 
