@@ -197,12 +197,11 @@ $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1
 
 class: middle
 
-The model defines the joint density $p(\mathbf{x}, \mathbf{z})$. Applying the theorem to $\mathbf{z}$, for $\mathbf{x}$ fixed,
+ADVI reparameterizes $\mathbf{z}$. It draws $\boldsymbol{\zeta} \sim q(\boldsymbol{\zeta})$ and sets $\mathbf{z} = T^{-1}(\boldsymbol{\zeta})$. By the theorem, the density of $\mathbf{z}$ is $q(\mathbf{z}) = q(\boldsymbol{\zeta}) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|^{-1}$, and the ELBO becomes an expectation over $\boldsymbol{\zeta}$,
 $$\begin{aligned}
-p(\mathbf{x}, \boldsymbol{\zeta}) &= p(\mathbf{x}, \mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1} \\\\
-&= p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|,
+\mathcal{L}(q) &= \mathbb{E}\_{q(\mathbf{z})}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z})\right] \\\\
+&= \mathbb{E}\_{q(\boldsymbol{\zeta})}\left[\log p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) + \log \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right| - \log q(\boldsymbol{\zeta})\right].
 \end{aligned}$$
-since the Jacobian of the inverse is the inverse of the Jacobian.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
@@ -215,7 +214,10 @@ class: middle
 .italic[Example.] For the projectile, $v \in (0, 10)$ and $\alpha \in (0, \pi / 2)$. The logistic function $\sigma(\zeta) = 1 / (1 + e^{-\zeta})$ maps $\mathbb{R}$ onto $(0, 1)$, so
 $$T^{-1}(\boldsymbol{\zeta}) = \left(10 \, \sigma(\zeta\_1), \frac{\pi}{2} \sigma(\zeta\_2)\right)$$
 maps $\mathbb{R}^2$ onto the box. Its Jacobian is diagonal, and $\sigma'(\zeta) = \sigma(\zeta)(1 - \sigma(\zeta))$, so
-$$\log p(x, \boldsymbol{\zeta}) = \log p(x, v, \alpha) + \log\left[10 \, \sigma'(\zeta\_1)\right] + \log\left[\frac{\pi}{2} \sigma'(\zeta\_2)\right].$$
+$$\begin{aligned}
+&\log p(x, T^{-1}(\boldsymbol{\zeta})) + \log \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right| \\\\
+&= \log p(x, v, \alpha) + \log\left[10 \, \sigma'(\zeta\_1)\right] + \log\left[\frac{\pi}{2} \sigma'(\zeta\_2)\right].
+\end{aligned}$$
 
 .center.width-70[![](figures/lec9/projectile-zeta.png)]
 
