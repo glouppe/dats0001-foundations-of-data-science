@@ -152,6 +152,10 @@ Latent variables may be constrained, such as $v > 0$ and $0 < \alpha < \pi / 2$ 
 $$\boldsymbol{\zeta} = T(\mathbf{z}),$$
 for instance $\zeta = \log z$ for $z > 0$. Mapping the latent variables changes their density. The change of variables theorem tells how.
 
+.center.width-70[![](figures/lec9/advi-transform.png)]
+
+.center[A density on $z > 0$, and the density of $\zeta = \log z$, on the whole real line.]
+
 ---
 
 class: middle
@@ -202,10 +206,6 @@ $$\begin{aligned}
 \mathcal{L}(q) &= \mathbb{E}\_{q(\mathbf{z})}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z})\right] \\\\
 &= \mathbb{E}\_{q(\boldsymbol{\zeta})}\left[\log p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) + \log \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right| - \log q(\boldsymbol{\zeta})\right].
 \end{aligned}$$
-
-.center.width-70[![](figures/lec9/advi-transform.png)]
-
-.center[A density on $z > 0$, and the density of $\zeta = \log z$, on the whole real line. <br>Here $\left| \det J\_{T^{-1}}(\zeta) \right| = e^\zeta = z$.]
 
 ---
 

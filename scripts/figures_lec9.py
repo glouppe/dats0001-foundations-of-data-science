@@ -300,7 +300,7 @@ def advi_transform():
     right.fill_between(zetas, gamma.pdf(np.exp(zetas), 2.) * np.exp(zetas), color=LIGHT, lw=0)
     right.plot(zetas, gamma.pdf(np.exp(zetas), 2.) * np.exp(zetas), color=GREY, lw=1.4)
     right.set_xlabel(r"$\zeta = \log z$")
-    right.set_title(r"$p(\zeta) = p(z) \, z$")
+    right.set_title(r"$p(\zeta)$")
     for ax in (left, right):
         ax.set_yticks([])
         tidy(ax)
