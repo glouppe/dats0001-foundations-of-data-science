@@ -154,17 +154,18 @@ def mean_field():
     cov = np.array([[1., .9], [.9, 1.]])
     precision = np.linalg.inv(cov)
     q = np.diag(1 / np.diag(precision))
-    fig, ax = plt.subplots(figsize=(W, 3.), dpi=200)
+    side = W * 45 / 70                                       # square, shown at .width-45
+    fig, ax = plt.subplots(figsize=(side, side), dpi=200)
     gaussian_ellipse(ax, cov, GREY, r"posterior $p(\mathbf{z} \mid \mathbf{x})$")
     gaussian_ellipse(ax, q, BLUE, r"mean field $q(z_1) \, q(z_2)$")
     ax.set_aspect("equal")
-    ax.set_xlim(-6.5, 4.2)
-    ax.set_ylim(-2.4, 2.4)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-3, 3)
     ax.set_xlabel(r"$z_1$")
     ax.set_ylabel(r"$z_2$")
     ax.set_xticks([])
     ax.set_yticks([])
-    ax.legend(frameon=False, loc="upper left")
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 1.05))
     tidy(ax)
     fig.tight_layout()
     save(fig, "mean-field.png")
@@ -180,14 +181,15 @@ def change_of_variables():
     f = lambda u: u + .8 * np.tanh(2 * u)
     df = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
     us = np.linspace(-3, 3, 1000)
-    fig = plt.figure(figsize=(W, 3.6), dpi=200)
-    grid = fig.add_gridspec(2, 2, width_ratios=[1, 2.6], height_ratios=[2.4, 1],
+    side = W * 45 / 70                                       # square, shown at .width-45
+    fig = plt.figure(figsize=(side, side), dpi=200)
+    grid = fig.add_gridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
                             wspace=.05, hspace=.08)
     curve = fig.add_subplot(grid[0, 1])
     below = fig.add_subplot(grid[1, 1], sharex=curve)
     left = fig.add_subplot(grid[0, 0], sharey=curve)
     curve.plot(us, f(us), color=GREY, lw=1.6)
-    curve.text(2.1, f(2.1) - .9, r"$\zeta = T(z)$", color=GREY, ha="left")
+    curve.text(-2.8, f(2.6), r"$\zeta = T(z)$", color=GREY, ha="left")
     below.plot(us, norm.pdf(us), color=GREY, lw=1.6)
     left.plot(norm.pdf(us) / df(us), f(us), color=BLUE, lw=1.6)
     for (a, b), color in [((-.2, .2), ORANGE), ((1.2, 1.6), GREEN)]:
@@ -217,7 +219,7 @@ def change_of_variables():
     left.yaxis.tick_right()
     left.tick_params(axis="y", labelright=False, length=0)
     left.yaxis.set_label_position("left")
-    fig.subplots_adjust(left=.06, right=.98, top=.97, bottom=.14)
+    fig.subplots_adjust(left=.09, right=.97, top=.97, bottom=.12)
     save(fig, "change-of-variables.png")
 
 
