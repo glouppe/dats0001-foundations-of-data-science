@@ -199,11 +199,23 @@ class: middle
 
 Applied to the joint density, with $\left| \det J\_T(\mathbf{z}) \right|^{-1} = \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|$,
 $$p(\mathbf{x}, \boldsymbol{\zeta}) = p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|.$$
-For the projectile, $v = 10 \, \sigma(\zeta\_1)$ and $\alpha = \pi \sigma(\zeta\_2) / 2$, with $\sigma$ the logistic function.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
 .center[A posterior on $z > 0$, and the Gaussian $q$ fitted to it in $\zeta = \log z$. <br>Mapped back, $q$ stays positive and skewed.]
+
+---
+
+class: middle
+
+.italic[Example.] For the projectile, $v \in (0, 10)$ and $\alpha \in (0, \pi / 2)$. The logistic function $\sigma(\zeta) = 1 / (1 + e^{-\zeta})$ maps $\mathbb{R}$ onto $(0, 1)$, so
+$$T^{-1}(\boldsymbol{\zeta}) = \left(10 \, \sigma(\zeta\_1), \frac{\pi}{2} \sigma(\zeta\_2)\right)$$
+maps $\mathbb{R}^2$ onto the box. Its Jacobian is diagonal, and $\sigma'(\zeta) = \sigma(\zeta)(1 - \sigma(\zeta))$, so
+$$\log p(x, \boldsymbol{\zeta}) = \log p(x, v, \alpha) + \log\left[10 \, \sigma'(\zeta\_1)\right] + \log\left[\frac{\pi}{2} \sigma'(\zeta\_2)\right].$$
+
+.center.width-70[![](figures/lec9/projectile-zeta.png)]
+
+.center[The posterior in $(v, \alpha)$ and in $\boldsymbol{\zeta}$. It still curves in $\boldsymbol{\zeta}$, where ADVI fits a Gaussian.]
 
 ---
 

@@ -395,6 +395,25 @@ def projectile_setup():
     save(fig, "projectile.png")
 
 
+def projectile_zeta():
+    """The MCMC posterior of the projectile in (v, alpha), and the same draws in zeta, the
+    unconstrained space of ADVI, where the box (0, 10) x (0, pi/2) becomes the whole plane."""
+    post = mcmc_projectile(x_observed())
+    post = post[np.random.default_rng(0).choice(len(post), 4000, replace=False)]
+    zeta = np.column_stack([np.log(post[:, 0] / (V_MAX - post[:, 0])),
+                            np.log(post[:, 1] / (A_MAX - post[:, 1]))])
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.8), dpi=200)
+    left.scatter(*post.T, s=3, color=GREY, lw=0, alpha=.4)
+    projectile_axes(left)
+    left.set_title(r"$(v, \alpha)$")
+    right.scatter(*zeta.T, s=3, color=GREY, lw=0, alpha=.4)
+    right.set_xlabel(r"$\zeta_1$")
+    right.set_ylabel(r"$\zeta_2$")
+    right.set_title(r"$\boldsymbol{\zeta} = T(v, \alpha)$")
+    tidy(right)
+    fig.tight_layout()
+    save(fig, "projectile-zeta.png")
+
 def adam(grad, params, steps, lr=.01, seed=0):
     """Plain Adam on a pytree of parameters, with a fresh key at every step."""
     import jax
@@ -540,5 +559,6 @@ if __name__ == "__main__":
     normalizing_flow()
     advi_transform()
     projectile_setup()
+    projectile_zeta()
     advi_projectile()
     amortized_flow()
