@@ -158,46 +158,46 @@ class: middle
 
 ## Change of variables
 
-Let $\mathbf{u} \sim p(\mathbf{u})$ and $\mathbf{z} = f(\mathbf{u})$, with $f$ invertible and differentiable. We look for the density of $\mathbf{z}$.
+Let $\mathbf{z} \sim p(\mathbf{z})$ and $\boldsymbol{\zeta} = T(\mathbf{z})$, with $T$ invertible and differentiable. We look for the density of $\boldsymbol{\zeta}$.
 
 .center.width-70[![](figures/lec9/change-of-variables.png)]
 
-.center[Each interval of $u$ and its image under $f$ carry the same mass. <br>Where $f$ is steep, around 0, the image is wider and the density of $z$ lower.]
+.center[Each interval of $z$ and its image under $T$ carry the same mass. <br>Where $T$ is steep, around 0, the image is wider and the density of $\zeta$ lower.]
 
 ---
 
 class: middle
 
-In one dimension, with $f$ increasing, $z \leq a$ holds exactly when $u \leq f^{-1}(a)$. The cumulative distribution functions are therefore equal,
-$$P(z \leq a) = P(u \leq f^{-1}(a)).$$
+In one dimension, with $T$ increasing, $\zeta \leq a$ holds exactly when $z \leq T^{-1}(a)$. The cumulative distribution functions are therefore equal,
+$$P(\zeta \leq a) = P(z \leq T^{-1}(a)).$$
 Differentiating both sides with respect to $a$, by the chain rule,
 $$\begin{aligned}
-p\_z(a) &= p\_u(f^{-1}(a)) \, \frac{d f^{-1}(a)}{da} \\\\
-&= p\_u(u) \, \frac{1}{f'(u)}, \qquad u = f^{-1}(a),
+p\_\zeta(a) &= p\_z(T^{-1}(a)) \, \frac{d T^{-1}(a)}{da} \\\\
+&= p\_z(z) \, \frac{1}{T'(z)}, \qquad z = T^{-1}(a),
 \end{aligned}$$
 since the derivative of the inverse is the inverse of the derivative.
 
-For $f$ decreasing, the inequality flips, $P(z \leq a) = 1 - P(u \leq f^{-1}(a))$, and the derivative changes sign. In both cases,
-$$p\_z(z) = p\_u(u) \left| f'(u) \right|^{-1}, \qquad u = f^{-1}(z).$$
+For $T$ decreasing, the inequality flips, $P(\zeta \leq a) = 1 - P(z \leq T^{-1}(a))$, and the derivative changes sign. In both cases,
+$$p\_\zeta(\zeta) = p\_z(z) \left| T'(z) \right|^{-1}, \qquad z = T^{-1}(\zeta).$$
 
 ---
 
 class: middle
 
-In $d$ dimensions, $f$ is close to its linear approximation around $\mathbf{u}$,
-$$f(\mathbf{u} + \boldsymbol{\delta}) \approx f(\mathbf{u}) + J\_f(\mathbf{u}) \boldsymbol{\delta},$$
-with $J\_f$ the Jacobian of $f$. A linear map scales volumes by the absolute value of its determinant. A small region of volume $dV$ around $\mathbf{u}$ goes to a region of volume $\left| \det J\_f(\mathbf{u}) \right| dV$ around $\mathbf{z}$.
+In $m$ dimensions, $T$ is close to its linear approximation around $\mathbf{z}$,
+$$T(\mathbf{z} + \boldsymbol{\delta}) \approx T(\mathbf{z}) + J\_T(\mathbf{z}) \boldsymbol{\delta},$$
+with $J\_T$ the Jacobian of $T$. A linear map scales volumes by the absolute value of its determinant. A small region of volume $dV$ around $\mathbf{z}$ goes to a region of volume $\left| \det J\_T(\mathbf{z}) \right| dV$ around $\boldsymbol{\zeta}$.
 
 .center.width-70[![](figures/lec9/change-of-variables-2d.png)]
 
-Both regions carry the same mass, $p(\mathbf{z}) \left| \det J\_f(\mathbf{u}) \right| dV = p(\mathbf{u}) \, dV$. This gives the .bold[change of variables] theorem,
-$$p(\mathbf{z}) = p(\mathbf{u}) \left| \det J\_f(\mathbf{u}) \right|^{-1}, \qquad \mathbf{u} = f^{-1}(\mathbf{z}).$$
+Both regions carry the same mass, $p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right| dV = p(\mathbf{z}) \, dV$. This gives the .bold[change of variables] theorem,
+$$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1}, \qquad \mathbf{z} = T^{-1}(\boldsymbol{\zeta}).$$
 
 ---
 
 class: middle
 
-Applied to $\mathbf{z} = T^{-1}(\boldsymbol{\zeta})$, the change of variables gives the joint density in $\mathbb{R}^m$,
+Applied to the joint density, with $\left| \det J\_T(\mathbf{z}) \right|^{-1} = \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|$,
 $$p(\mathbf{x}, \boldsymbol{\zeta}) = p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|.$$
 For the projectile, $v = 10 \, \sigma(\zeta\_1)$ and $\alpha = \pi \sigma(\zeta\_2) / 2$, with $\sigma$ the logistic function.
 

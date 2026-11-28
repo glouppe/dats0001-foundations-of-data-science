@@ -174,9 +174,9 @@ def mean_field():
 # Change of variables ---------------------------------------------------------------------
 
 def change_of_variables():
-    """u ~ N(0, 1) and z = f(u) = u + 0.8 tanh(2u), drawn as in a textbook: f in the middle,
-    p(u) below it and p(z) on its left. Two intervals of u and their images under f carry the
-    same mass: where f is steep (around 0), the image is wider and the density of z lower."""
+    """z ~ N(0, 1) and zeta = T(z) = z + 0.8 tanh(2z), drawn as in a textbook: T in the middle,
+    p(z) below it and p(zeta) on its left. Two intervals of z and their images under T carry the
+    same mass: where T is steep (around 0), the image is wider and the density of zeta lower."""
     f = lambda u: u + .8 * np.tanh(2 * u)
     df = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
     us = np.linspace(-3, 3, 1000)
@@ -187,7 +187,7 @@ def change_of_variables():
     below = fig.add_subplot(grid[1, 1], sharex=curve)
     left = fig.add_subplot(grid[0, 0], sharey=curve)
     curve.plot(us, f(us), color=GREY, lw=1.6)
-    curve.text(2.1, f(2.1) - .9, r"$z = f(u)$", color=GREY, ha="left")
+    curve.text(2.1, f(2.1) - .9, r"$\zeta = T(z)$", color=GREY, ha="left")
     below.plot(us, norm.pdf(us), color=GREY, lw=1.6)
     left.plot(norm.pdf(us) / df(us), f(us), color=BLUE, lw=1.6)
     for (a, b), color in [((-.2, .2), ORANGE), ((1.2, 1.6), GREEN)]:
@@ -200,10 +200,10 @@ def change_of_variables():
     curve.set_ylim(f(-3), f(3))
     left.set_xlim(.45, 0)
     below.set_ylim(0, .45)
-    below.set_xlabel(r"$u$")
-    left.set_ylabel(r"$z$")
-    below.text(-2.9, .3, r"$p(u)$", color=GREY)
-    left.text(.43, f(2.6), r"$p(z)$", color=BLUE)
+    below.set_xlabel(r"$z$")
+    left.set_ylabel(r"$\zeta$")
+    below.text(-2.9, .3, r"$p(z)$", color=GREY)
+    left.text(.43, f(2.6), r"$p(\zeta)$", color=BLUE)
     for ax in (curve, below, left):
         tidy(ax)
     curve.tick_params(labelbottom=False, labelleft=False)
@@ -224,7 +224,7 @@ def change_of_variables():
 def change_of_variables_2d():
     """A grid of the u plane and its image under a nonlinear f. A small square of area dV around
     u goes to a curved quadrilateral, close to the parallelogram spanned by the columns of the
-    Jacobian J_f(u) times the sides of the square, of area |det J_f(u)| dV."""
+    Jacobian J_T(z) times the sides of the square, of area |det J_T(z)| dV."""
     f = lambda u1, u2: (u1 + .35 * np.sin(1.3 * u2), u2 + .25 * u1 ** 2)
     def jac(u1, u2):
         return np.array([[1., .35 * 1.3 * np.cos(1.3 * u2)], [.5 * u1, 1.]])
@@ -244,12 +244,12 @@ def change_of_variables_2d():
     J = jac(*u0)
     par = np.array([[0, 0], J @ [h, 0], J @ [h, h], J @ [0, h], [0, 0]]) + np.array(f(*u0))
     right.plot(*par.T, color=BLUE, lw=1.4, ls=(0, (3, 2)))
-    right.text(par[1, 0] + .15, par[1, 1] + .05, r"$|\det J_f(\mathbf{u})| \, dV$", color=BLUE,
+    right.text(par[1, 0] + .15, par[1, 1] + .05, r"$|\det J_T(\mathbf{z})| \, dV$", color=BLUE,
                va="center", bbox=dict(facecolor="white", edgecolor="none", pad=1))
     left.text(u0[0] + h + .1, u0[1] + h / 2, r"$dV$", color=ORANGE, va="center",
               bbox=dict(facecolor="white", edgecolor="none", pad=1))
-    left.set_title(r"$\mathbf{u}$")
-    right.set_title(r"$\mathbf{z} = f(\mathbf{u})$")
+    left.set_title(r"$\mathbf{z}$")
+    right.set_title(r"$\boldsymbol{\zeta} = T(\mathbf{z})$")
     for ax in (left, right):
         ax.set_aspect("equal")
         ax.set_xticks([])
