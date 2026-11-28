@@ -158,7 +158,7 @@ class: middle
 
 ## Change of variables
 
-Let $\mathbf{z} \sim p(\mathbf{z})$ and $\boldsymbol{\zeta} = T(\mathbf{z})$, with $T$ invertible and differentiable. We look for the density of $\boldsymbol{\zeta}$.
+Let $\mathbf{z} \sim p(\mathbf{z})$ and $\boldsymbol{\zeta} = T(\mathbf{z}) \sim p(\boldsymbol{\zeta})$, with $T$ invertible and differentiable.
 
 .center.width-70[![](figures/lec9/change-of-variables.png)]
 
