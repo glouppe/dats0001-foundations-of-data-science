@@ -337,7 +337,11 @@ With model parameters $\theta$ shared by all observations, the network and the m
 $$\varphi^\*, \theta^\* = \arg\max\_{\varphi, \theta} \mathbb{E}\_{p(\mathbf{x})}\left[\mathbb{E}\_{q(\mathbf{z} \mid \mathbf{x}; \varphi)}\left[\log p(\mathbf{x}, \mathbf{z} \mid \theta) - \log q(\mathbf{z} \mid \mathbf{x}; \varphi)\right]\right],$$
 estimated by averaging over the observations $\mathbf{x}\_1, \ldots, \mathbf{x}\_N$.
 
-This is variational EM. The network $f$ replaces the E-step, and gradient steps on $\theta$ replace the M-step. When $p(\mathbf{x} \mid \mathbf{z}, \theta)$ is also a neural network, the model is a .bold[variational autoencoder], with $q$ as encoder and $p(\mathbf{x} \mid \mathbf{z}, \theta)$ as decoder.
+---
+
+class: middle
+
+Maximizing the expected ELBO in both $\varphi$ and $\theta$ is variational EM. The network $f$ replaces the E-step, and gradient steps on $\theta$ replace the M-step. When $p(\mathbf{x} \mid \mathbf{z}, \theta)$ is also a neural network, the model is a .bold[variational autoencoder], with $q$ as encoder and $p(\mathbf{x} \mid \mathbf{z}, \theta)$ as decoder.
 
 .footnote[Credits: [Kingma and Welling](https://arxiv.org/abs/1312.6114), 2013.]
 
