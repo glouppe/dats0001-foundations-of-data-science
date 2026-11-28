@@ -308,9 +308,10 @@ class: middle
 
 ## Normalizing flows
 
-The network $f$ may output the mean and variance of a Gaussian, too simple for a curved posterior such as the ridge of the projectile. A .bold[normalizing flow] is a richer family. It composes $K$ invertible neural networks, $\mathbf{z}\_K = g\_K \circ \cdots \circ g\_1(\mathbf{z}\_0)$ with $\mathbf{z}\_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, each taking $\mathbf{x}$ as an extra input and with a cheap Jacobian determinant. By the change of variables,
+A Gaussian is too simple for a curved posterior such as the projectile's. A .bold[normalizing flow] composes $K$ invertible networks, each also taking $\mathbf{x}$ as input,
+$$\mathbf{z}\_K = g\_K \circ \cdots \circ g\_1(\mathbf{z}\_0), \qquad \mathbf{z}\_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I}).$$
+By the change of variables,
 $$\log q(\mathbf{z}\_K \mid \mathbf{x}) = \log p(\mathbf{z}\_0) - \sum\_{k=1}^K \log \left| \det J\_{g\_k}(\mathbf{z}\_{k-1}) \right|.$$
-Samples are drawn by passing $\mathbf{z}\_0$ through the flow, so the reparameterization applies unchanged.
 
 .center.width-70[![](figures/lec9/normalizing-flow.png)]
 
