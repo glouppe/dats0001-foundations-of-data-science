@@ -197,8 +197,12 @@ $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1
 
 class: middle
 
-Applied to the joint density, with $\left| \det J\_T(\mathbf{z}) \right|^{-1} = \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|$,
-$$p(\mathbf{x}, \boldsymbol{\zeta}) = p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|.$$
+The model defines the joint density $p(\mathbf{x}, \mathbf{z})$. Applying the theorem to $\mathbf{z}$, for $\mathbf{x}$ fixed,
+$$\begin{aligned}
+p(\mathbf{x}, \boldsymbol{\zeta}) &= p(\mathbf{x}, \mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1} \\\\
+&= p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|,
+\end{aligned}$$
+since the Jacobian of the inverse is the inverse of the Jacobian.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
