@@ -323,7 +323,7 @@ $$\log q(\mathbf{z}\_K \mid \mathbf{x}) = \log p(\mathbf{z}\_0) - \sum\_{k=1}^K 
 
 class: middle
 
-.italic[Example.] One conditional flow $q(v, \alpha \mid x; \varphi)$ for the projectile, trained with the ELBO averaged over landing distances $x$ simulated from the model.
+.italic[Example.] One conditional flow $q(v, \alpha \mid x; \varphi)$ for the projectile, trained with the expected ELBO over landing distances $x \sim p(x)$ simulated from the model.
 
 .center.width-70[![](figures/lec9/amortized-flow.png)]
 
@@ -333,11 +333,11 @@ class: middle
 
 class: middle
 
-With model parameters $\theta$ shared by all observations, the ELBO of the data set is
-$$\mathcal{L}(\varphi, \theta) = \sum\_{i=1}^N \mathbb{E}\_{q(\mathbf{z}\_i \mid \mathbf{x}\_i; \varphi)}\left[\log p(\mathbf{x}\_i, \mathbf{z}\_i \mid \theta) - \log q(\mathbf{z}\_i \mid \mathbf{x}\_i; \varphi)\right],$$
-maximized jointly in $\varphi$ and $\theta$ by stochastic gradient ascent.
+With model parameters $\theta$ shared by all observations, the network and the model are fitted together, by maximizing the expected ELBO in both,
+$$\varphi^\*, \theta^\* = \arg\max\_{\varphi, \theta} \mathbb{E}\_{p(\mathbf{x})}\left[\mathbb{E}\_{q(\mathbf{z} \mid \mathbf{x}; \varphi)}\left[\log p(\mathbf{x}, \mathbf{z} \mid \theta) - \log q(\mathbf{z} \mid \mathbf{x}; \varphi)\right]\right],$$
+estimated by averaging over the observations $\mathbf{x}\_1, \ldots, \mathbf{x}\_N$.
 
-This is variational EM: the network $f$ replaces the E-step, and gradient steps on $\theta$ replace the M-step. When $p(\mathbf{x} \mid \mathbf{z}, \theta)$ is also a neural network, the model is a .bold[variational autoencoder], with $q$ as encoder and $p(\mathbf{x} \mid \mathbf{z}, \theta)$ as decoder.
+This is variational EM. The network $f$ replaces the E-step, and gradient steps on $\theta$ replace the M-step. When $p(\mathbf{x} \mid \mathbf{z}, \theta)$ is also a neural network, the model is a .bold[variational autoencoder], with $q$ as encoder and $p(\mathbf{x} \mid \mathbf{z}, \theta)$ as decoder.
 
 .footnote[Credits: [Kingma and Welling](https://arxiv.org/abs/1312.6114), 2013.]
 
