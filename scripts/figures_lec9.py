@@ -287,37 +287,25 @@ def normalizing_flow():
 
 
 def advi_transform():
-    """A posterior on z > 0 (a Gamma), its version in zeta = log z, the Gaussian in zeta that
-    minimizes the reverse KL, and that Gaussian mapped back to z."""
+    """A density on z > 0 (a Gamma), and the same density in zeta = log z, on the whole line,
+    by the change of variables p(zeta) = p(z) z."""
     from scipy.stats import gamma
     zetas = np.linspace(-4, 3, 3001)
-    dzeta = zetas[1] - zetas[0]
-    p_zeta = gamma.pdf(np.exp(zetas), 2.) * np.exp(zetas)
-
-    def reverse(params):
-        q = norm.pdf(zetas, params[0], np.exp(params[1]))
-        return np.sum(q * (np.log(q + 1e-300) - np.log(p_zeta + 1e-300))) * dzeta
-
-    m, log_s = minimize(reverse, [0., 0.], method="Nelder-Mead").x
     zs = np.linspace(1e-3, 7, 2000)
     fig, (left, right) = plt.subplots(1, 2, figsize=(W, 2.6), dpi=200)
-    left.fill_between(zs, gamma.pdf(zs, 2.), color=LIGHT, lw=0,
-                      label=r"posterior $p(z \mid \mathbf{x})$")
-    left.plot(zs, norm.pdf(np.log(zs), m, np.exp(log_s)) / zs, color=BLUE, lw=1.8,
-              label=r"$q$")
+    left.fill_between(zs, gamma.pdf(zs, 2.), color=LIGHT, lw=0)
+    left.plot(zs, gamma.pdf(zs, 2.), color=GREY, lw=1.4)
     left.set_xlabel(r"$z > 0$")
-    right.fill_between(zetas, p_zeta, color=LIGHT, lw=0)
-    right.plot(zetas, norm.pdf(zetas, m, np.exp(log_s)), color=BLUE, lw=1.8)
+    left.set_title(r"$p(z)$")
+    right.fill_between(zetas, gamma.pdf(np.exp(zetas), 2.) * np.exp(zetas), color=LIGHT, lw=0)
+    right.plot(zetas, gamma.pdf(np.exp(zetas), 2.) * np.exp(zetas), color=GREY, lw=1.4)
     right.set_xlabel(r"$\zeta = \log z$")
-    left.legend(frameon=False, loc="upper right")
-    left.set_title("constrained")
-    right.set_title("unconstrained, where $q$ is Gaussian")
+    right.set_title(r"$p(\zeta) = p(z) \, z$")
     for ax in (left, right):
         ax.set_yticks([])
         tidy(ax)
     fig.tight_layout()
     save(fig, "advi-transform.png")
-
 
 # The projectile ---------------------------------------------------------------------------
 # The ball of nb01, thrown from 1.5 m with speed v and angle alpha, without drag. Its landing

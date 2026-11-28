@@ -206,7 +206,7 @@ since the Jacobian of the inverse is the inverse of the Jacobian.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
-.center[A posterior on $z > 0$, and the Gaussian $q$ fitted to it in $\zeta = \log z$. <br>Mapped back, $q$ stays positive and skewed.]
+.center[A density on $z > 0$, and the density of $\zeta = \log z$, on the whole real line. <br>Here $\left| \det J\_{T^{-1}}(\zeta) \right| = e^\zeta = z$.]
 
 ---
 
