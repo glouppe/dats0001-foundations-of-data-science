@@ -137,14 +137,27 @@ class: middle
 
 To show it, we fit the mean field to a Gaussian posterior $p(\mathbf{z} \mid \mathbf{x}) = \mathcal{N}(\mathbf{z} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma})$, for which the ELBO has a closed form. With the precision matrix $\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1}$,
 $$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} (\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) + \text{const}.$$
-For mean-field Gaussian factors $q(\mathbf{z}; \phi) = \mathcal{N}(\mathbf{z} \mid \mathbf{m}, \text{diag}(\mathbf{s}^2))$, the ELBO is
+For mean-field Gaussian factors $q(\mathbf{z}; \phi) = \mathcal{N}(\mathbf{z} \mid \mathbf{m}, \text{diag}(\mathbf{s}^2))$, writing $\log p(\mathbf{x}, \mathbf{z}) = \log p(\mathbf{z} \mid \mathbf{x}) + \log p(\mathbf{x})$, the ELBO is
 $$\begin{aligned}
-\mathcal{L}(\phi) &= \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{z} \mid \mathbf{x}) - \log q(\mathbf{z}; \phi)\right] + \log p(\mathbf{x}) \\\\
-&= -\frac{1}{2} \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu})\right] + \sum\_j \log s\_j + \text{const} \\\\
-&= -\frac{1}{2} (\mathbf{m} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{m} - \boldsymbol{\mu}) - \frac{1}{2} \sum\_{j} \Lambda\_{jj} s\_j^2 + \sum\_j \log s\_j + \text{const}.
+\mathcal{L}(\phi) &= \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{z} \mid \mathbf{x})\right] - \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log q(\mathbf{z}; \phi)\right] + \log p(\mathbf{x}) \\\\
+&= -\frac{1}{2} \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu})\right] + \sum\_j \log s\_j + \text{const},
 \end{aligned}$$
-The second line uses the entropy of a Gaussian. In the third, the cross terms $\Lambda\_{jk}$ vanish since the factors are independent. Setting the gradients to zero gives
-$$\mathbf{m} = \boldsymbol{\mu}, \qquad -\Lambda\_{jj} s\_j + \frac{1}{s\_j} = 0 \quad \Rightarrow \quad s\_j^2 = \frac{1}{\Lambda\_{jj}}.$$
+since the entropy of a Gaussian, $-\mathbb{E}\_q[\log q]$, is $\sum\_j \log s\_j$ up to a constant.
+
+---
+
+class: middle
+
+The expectation expands term by term,
+$$\begin{aligned}
+\mathbb{E}\_{q(\mathbf{z}; \phi)}\left[(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu})\right] &= \sum\_{j, k} \Lambda\_{jk} \mathbb{E}\_{q}\left[(z\_j - \mu\_j)(z\_k - \mu\_k)\right] \\\\
+&= \sum\_{j, k} \Lambda\_{jk} \left[(m\_j - \mu\_j)(m\_k - \mu\_k) + \text{Cov}\_q(z\_j, z\_k)\right] \\\\
+&= (\mathbf{m} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{m} - \boldsymbol{\mu}) + \sum\_j \Lambda\_{jj} s\_j^2,
+\end{aligned}$$
+since under $q$ the factors are independent, $\text{Cov}\_q(z\_j, z\_k) = 0$ for $j \neq k$, and $\text{Cov}\_q(z\_j, z\_j) = s\_j^2$. Hence
+$$\mathcal{L}(\phi) = -\frac{1}{2} (\mathbf{m} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{m} - \boldsymbol{\mu}) - \frac{1}{2} \sum\_j \Lambda\_{jj} s\_j^2 + \sum\_j \log s\_j + \text{const}.$$
+Setting the gradients to zero gives $\mathbf{m} = \boldsymbol{\mu}$ and $s\_j^2 = 1 / \Lambda\_{jj}$, from
+$$\nabla\_{\mathbf{m}} \mathcal{L} = -\boldsymbol{\Lambda} (\mathbf{m} - \boldsymbol{\mu}) = \mathbf{0}, \qquad \frac{\partial \mathcal{L}}{\partial s\_j} = -\Lambda\_{jj} s\_j + \frac{1}{s\_j} = 0.$$
 
 ---
 
