@@ -134,6 +134,8 @@ def variational_family():
     ax.text(*(star + [-.12, -.05]), r"$q(\mathbf{z}; \phi^*)$", color=BLUE, ha="right", va="top")
     ax.plot(*post, "o", color=GREY, ms=7)
     ax.text(*(post + [.12, .12]), r"$p(\mathbf{z} \mid \mathbf{x})$", color=GREY)
+    ax.text(-2.2, 2.45, "level sets of\n" + r"$\mathrm{KL}(q \,\|\, p(\mathbf{z} \mid \mathbf{x}))$",
+            color=ORANGE, va="top")
     ax.set_xlim(-2.3, 3.3)
     ax.set_ylim(-1.75, 2.73)
     ax.set_aspect("equal")
