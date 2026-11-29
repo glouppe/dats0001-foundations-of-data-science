@@ -125,7 +125,19 @@ Independence makes $q$ easy to sample and to evaluate, but it cannot represent c
 
 class: middle
 
-To see what the mean field captures of a correlated posterior, we fit it to a Gaussian posterior $p(\mathbf{z} \mid \mathbf{x}) = \mathcal{N}(\mathbf{z} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma})$, for which the ELBO has a closed form. With the precision matrix $\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1}$,
+## Mean field is overconfident
+
+Fitted to a correlated posterior, the mean field gets the means right. It misses the correlations, and it underestimates every variance.
+
+.center.width-45[![](figures/lec9/mean-field.png)]
+
+.center[The mean-field Gaussian for a correlated Gaussian posterior.]
+
+---
+
+class: middle
+
+To show it, we fit the mean field to a Gaussian posterior $p(\mathbf{z} \mid \mathbf{x}) = \mathcal{N}(\mathbf{z} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma})$, for which the ELBO has a closed form. With the precision matrix $\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1}$,
 $$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} (\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) + \text{const}.$$
 For mean-field Gaussian factors $q(\mathbf{z}; \phi) = \mathcal{N}(\mathbf{z} \mid \mathbf{m}, \text{diag}(\mathbf{s}^2))$, the ELBO is
 $$\begin{aligned}
@@ -145,15 +157,7 @@ $$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} \Lambda\_{jj} z\_j^2 + (\tex
 the log density of a Gaussian in $z\_j$, so $\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] = 1 / \Lambda\_{jj}$.
 By the law of total variance,
 $$\Sigma\_{jj} = \mathbb{V}[z\_j \mid \mathbf{x}] = \mathbb{E}\left[\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] + \mathbb{V}\left[\mathbb{E}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] \geq \frac{1}{\Lambda\_{jj}},$$
-with equality only when $z\_j$ is uncorrelated with the others.
-
----
-
-class: middle
-
-.center.width-45[![](figures/lec9/mean-field.png)]
-
-.center[The mean-field Gaussian for a correlated Gaussian posterior. <br>It misses the correlation, and it is too narrow in every direction.]
+with equality only when $z\_j$ is uncorrelated with the others. Every mean-field variance is therefore too small.
 
 ---
 
