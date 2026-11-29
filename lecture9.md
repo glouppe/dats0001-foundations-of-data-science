@@ -214,11 +214,9 @@ class: middle
 In one dimension, with $T$ increasing, $\zeta \leq a$ holds exactly when $z \leq T^{-1}(a)$. The cumulative distribution functions are therefore equal,
 $$P(\zeta \leq a) = P(z \leq T^{-1}(a)).$$
 Differentiating both sides with respect to $a$, by the chain rule,
-$$\begin{aligned}
-p\_\zeta(a) &= p\_z(T^{-1}(a)) \, \frac{d T^{-1}(a)}{da} \\\\
-&= p\_z(z) \, \frac{1}{T'(z)}, \qquad z = T^{-1}(a),
-\end{aligned}$$
-since the derivative of the inverse is the inverse of the derivative.
+$$p\_\zeta(a) = p\_z(T^{-1}(a)) \, \frac{d T^{-1}(a)}{da}.$$
+Differentiating $T(T^{-1}(a)) = a$ in the same way gives
+$$T'(T^{-1}(a)) \, \frac{d T^{-1}(a)}{da} = 1 \quad \Rightarrow \quad p\_\zeta(a) = p\_z(z) \, \frac{1}{T'(z)}, \qquad z = T^{-1}(a).$$
 
 For $T$ decreasing, the inequality flips, $P(\zeta \leq a) = 1 - P(z \leq T^{-1}(a))$, and the derivative changes sign. In both cases,
 $$p\_\zeta(\zeta) = p\_z(z) \left| T'(z) \right|^{-1}, \qquad z = T^{-1}(\zeta).$$
