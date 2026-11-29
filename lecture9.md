@@ -32,7 +32,11 @@ class: middle
 
 .center.width-70[![](figures/lec9/projectile.png)]
 
-.center[Trajectories drawn from the posterior, and the posterior sampled by MCMC.]
+.center[
+
+Left: trajectories of posterior draws of $(v, \alpha)$, all landing near $x\_\text{obs}$. <br>Right: the posterior $p(v, \alpha \mid x\_\text{obs})$, sampled by MCMC.
+
+]
 
 ---
 
