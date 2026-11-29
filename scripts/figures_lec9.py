@@ -361,13 +361,13 @@ def projectile_axes(ax):
 
 
 def projectile_setup():
-    """Left: trajectories drawn from the posterior, all landing near x_obs. Right: the posterior
-    of (v, alpha), sampled by MCMC."""
+    """Left: the posterior of (v, alpha), sampled by MCMC. Right: trajectories drawn from it, all
+    landing near x_obs."""
     x_obs = x_observed()
     post = mcmc_projectile(x_obs)
     print("  projectile: x_obs %.2f m, %d MCMC draws" % (x_obs, len(post)))
     rng = np.random.default_rng(0)
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)
+    fig, (right, left) = plt.subplots(1, 2, figsize=(W, W / 2), dpi=200)   # posterior first
     for v, alpha in post[rng.choice(len(post), 40, replace=False)]:
         left.plot(*flight(v, alpha), color=BLUE, lw=.8, alpha=.5)
     left.plot([x_obs], [0], "o", color=ORANGE, ms=6, zorder=3)

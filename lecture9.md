@@ -34,7 +34,7 @@ class: middle
 
 .center[
 
-Left: trajectories of posterior draws of $(v, \alpha)$, all landing near $x\_\text{obs}$. <br>Right: the posterior $p(v, \alpha \mid x\_\text{obs})$, sampled by MCMC.
+Left: the posterior $p(v, \alpha \mid x\_\text{obs})$, sampled by MCMC. <br>Right: trajectories of posterior draws of $(v, \alpha)$, all landing near $x\_\text{obs}$.
 
 ]
 
