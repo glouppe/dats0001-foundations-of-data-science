@@ -97,8 +97,9 @@ Its members must be easy to sample from and to evaluate, since the ELBO is an ex
 
 class: middle
 
-VI maximizes the ELBO over the variational parameters,
-$$\phi^\* = \arg\max\_\phi \mathcal{L}(\phi), \qquad \mathcal{L}(\phi) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z}; \phi)\right].$$
+Each $q \in \mathcal{Q}$ is $q(\mathbf{z}; \phi)$ for some $\phi \in \Phi$. The search over distributions becomes a search over parameters,
+$$q^\* = \arg\max\_{q \in \mathcal{Q}} \mathcal{L}(q) = q(\mathbf{z}; \phi^\*), \qquad \phi^\* = \arg\max\_{\phi \in \Phi} \mathcal{L}(\phi),$$
+with $\mathcal{L}(\phi) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z}; \phi)\right]$.
 
 .center.width-45[![](figures/lec9/variational-family.png)]
 
