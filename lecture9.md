@@ -127,7 +127,7 @@ class: middle
 
 To see what the mean field captures of a correlated posterior, we fit it to a Gaussian posterior $p(\mathbf{z} \mid \mathbf{x}) = \mathcal{N}(\mathbf{z} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma})$, for which the ELBO has a closed form. With the precision matrix $\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1}$,
 $$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} (\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) + \text{const}.$$
-We take mean-field Gaussian factors, $q(\mathbf{z}; \phi) = \mathcal{N}(\mathbf{z} \mid \mathbf{m}, \text{diag}(\mathbf{s}^2))$, and the ELBO is
+For mean-field Gaussian factors $q(\mathbf{z}; \phi) = \mathcal{N}(\mathbf{z} \mid \mathbf{m}, \text{diag}(\mathbf{s}^2))$, the ELBO is
 $$\begin{aligned}
 \mathcal{L}(\phi) &= \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{z} \mid \mathbf{x}) - \log q(\mathbf{z}; \phi)\right] + \log p(\mathbf{x}) \\\\
 &= -\frac{1}{2} \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu})\right] + \sum\_j \log s\_j + \text{const} \\\\
