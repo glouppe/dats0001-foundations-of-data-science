@@ -140,13 +140,20 @@ $$\mathbf{m} = \boldsymbol{\mu}, \qquad -\Lambda\_{jj} s\_j + \frac{1}{s\_j} = 0
 
 class: middle
 
-The mean field captures the posterior means exactly. Its variances are
-$$\frac{1}{\Lambda\_{jj}} = \mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] \leq \mathbb{V}[z\_j \mid \mathbf{x}] = \Sigma\_{jj},$$
-with $\mathbf{z}\_{-j}$ all the latent variables but $z\_j$. The mean field keeps the spread of $z\_j$ with the others fixed, which is smaller when they are correlated.
+The mean field captures the posterior means exactly. Its variances $1 / \Lambda\_{jj}$ are conditional variances. With $\mathbf{z}\_{-j}$, all the latent variables but $z\_j$, held fixed,
+$$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} \Lambda\_{jj} z\_j^2 + (\text{terms linear in } z\_j) + \text{const},$$
+the log density of a Gaussian in $z\_j$, so $\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] = 1 / \Lambda\_{jj}$.
+By the law of total variance,
+$$\Sigma\_{jj} = \mathbb{V}[z\_j \mid \mathbf{x}] = \mathbb{E}\left[\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] + \mathbb{V}\left[\mathbb{E}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] \geq \frac{1}{\Lambda\_{jj}},$$
+with equality only when $z\_j$ is uncorrelated with the others.
+
+---
+
+class: middle
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
-.center[The mean-field Gaussian for a correlated Gaussian posterior.]
+.center[The mean-field Gaussian for a correlated Gaussian posterior. <br>It misses the correlation, and it is too narrow in every direction.]
 
 ---
 
