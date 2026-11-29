@@ -327,7 +327,7 @@ class: middle
 
 MCMC becomes exact as the chains grow. VI is only as good as its family, and typically underestimates the variance, but it is fast and scales to large data sets.
 
-Calibration and posterior predictive checks apply to both.
+Calibration tests either method.
 
 ---
 
