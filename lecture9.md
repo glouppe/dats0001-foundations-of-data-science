@@ -163,22 +163,13 @@ $$\nabla\_{\mathbf{m}} \mathcal{L} = -\boldsymbol{\Lambda} (\mathbf{m} - \boldsy
 
 class: middle
 
-The mean field captures the posterior means exactly. Its variances $1 / \Lambda\_{jj}$ are conditional variances. Let $\mathbf{z}\_{-j}$ denote all the latent variables but $z\_j$. Since $p(\mathbf{z}\_{-j} \mid \mathbf{x})$ does not depend on $z\_j$,
-$$\begin{aligned}
-\log p(z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}) &= \log p(\mathbf{z} \mid \mathbf{x}) - \log p(\mathbf{z}\_{-j} \mid \mathbf{x}) \\\\
-&= -\frac{1}{2} (\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) + \text{const}.
-\end{aligned}$$
-Splitting the quadratic form into the terms that contain $z\_j$ and the others,
-$$(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) = \Lambda\_{jj} z\_j^2 + (\text{terms linear in } z\_j) + (\text{terms without } z\_j).$$
-As a function of $z\_j$, the log density is therefore quadratic with leading coefficient $-\frac{1}{2} \Lambda\_{jj}$. It is the log density of a Gaussian of variance $\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] = 1 / \Lambda\_{jj}$.
-
----
-
-class: middle
-
-The marginal variance is larger. By the law of total variance,
-$$\Sigma\_{jj} = \mathbb{V}[z\_j \mid \mathbf{x}] = \mathbb{E}\left[\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] + \mathbb{V}\left[\mathbb{E}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] \geq \frac{1}{\Lambda\_{jj}},$$
-with equality only when $z\_j$ is uncorrelated with the others. Every mean-field variance is therefore too small.
+The mean field captures the posterior means exactly. To compare its variances $1 / \Lambda\_{jj}$ with the posterior variances $\Sigma\_{jj}$, take two latent variables with standard deviations $\sigma\_1, \sigma\_2$ and correlation $\rho$,
+$$\boldsymbol{\Sigma} = \begin{pmatrix} \sigma\_1^2 & \rho \sigma\_1 \sigma\_2 \\\\ \rho \sigma\_1 \sigma\_2 & \sigma\_2^2 \end{pmatrix}, \qquad \det \boldsymbol{\Sigma} = \sigma\_1^2 \sigma\_2^2 (1 - \rho^2).$$
+Inverting the $2 \times 2$ matrix gives
+$$\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1} = \frac{1}{\det \boldsymbol{\Sigma}} \begin{pmatrix} \sigma\_2^2 & -\rho \sigma\_1 \sigma\_2 \\\\ -\rho \sigma\_1 \sigma\_2 & \sigma\_1^2 \end{pmatrix}.$$
+The mean-field variance of $z\_1$ is therefore
+$$s\_1^2 = \frac{1}{\Lambda\_{11}} = \frac{\det \boldsymbol{\Sigma}}{\sigma\_2^2} = \sigma\_1^2 (1 - \rho^2) \leq \sigma\_1^2,$$
+with equality only when $\rho = 0$. The stronger the correlation, the smaller the variance. With $\rho = 0.9$, as in the figure, it falls from $\sigma\_1^2$ to $0.19 \sigma\_1^2$.
 
 ---
 
