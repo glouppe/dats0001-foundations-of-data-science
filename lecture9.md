@@ -103,7 +103,11 @@ with $\mathcal{L}(\phi) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{
 
 .center.width-45[![](figures/lec9/variational-family.png)]
 
-.center[The optimum is where a level set of $\text{KL}(q \\| p(\mathbf{z} \mid \mathbf{x}))$ (dashed) touches $\mathcal{Q}$. <br>If $p(\mathbf{z} \mid \mathbf{x}) \in \mathcal{Q}$, the optimum is the posterior itself.]
+.center[
+
+The optimum $q(\mathbf{z}; \phi^\*)$ is where a level set of $\text{KL}(q \Vert p(\mathbf{z} \mid \mathbf{x}))$ touches $\mathcal{Q}$. <br>If $p(\mathbf{z} \mid \mathbf{x}) \in \mathcal{Q}$, the optimum is the posterior itself.
+
+]
 
 ---
 
