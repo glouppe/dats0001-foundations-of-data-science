@@ -4,7 +4,8 @@ and 8.
 
 - the Gaussian fitted to a two-mode distribution by the forward and by the reverse KL divergence;
 - the mean-field Gaussian that maximizes the ELBO for a correlated Gaussian posterior, computed
-  exactly (each factor has variance 1 / Lambda_jj, Lambda the precision matrix);
+  exactly (each factor has variance 1 / Lambda_jj, Lambda the precision matrix), with the slice
+  z_2 = 0 of the posterior, as wide as the mean field;
 - the projectile of nb01 as the guiding example: posterior trajectories and the posterior of
   (v, alpha) by emcee; ADVI with a mean-field and a full-rank Gaussian.
 
@@ -162,6 +163,9 @@ def mean_field():
     fig, ax = plt.subplots(figsize=(S, S), dpi=200)
     gaussian_ellipse(ax, cov, GREY, r"posterior $p(\mathbf{z} \mid \mathbf{x})$")
     gaussian_ellipse(ax, q, BLUE, r"mean field $q(z_1) \, q(z_2)$")
+    half = 2 / np.sqrt(precision[0, 0])     # the slice z_2 = 0 inside the 2-sd contour
+    ax.plot([-half, half], [0, 0], color=ORANGE, lw=2.4, solid_capstyle="butt",
+            label=r"slice $p(z_1 \mid z_2 = 0, \mathbf{x})$")
     ax.set_aspect("equal")
     ax.set_xlim(-3, 3)
     ax.set_ylim(-3, 3)
