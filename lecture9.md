@@ -14,7 +14,7 @@ class: middle
 
 .center.width-50[![](figures/lec9/lvm.svg)]
 
-Given observed variables $\mathbf{x}$ and latent variables $\mathbf{z}$, we want the posterior
+Given observed variables $\mathbf{x}$ and $m$ latent variables $\mathbf{z} = (z\_1, \ldots, z\_m)$, we want the posterior
 $$p(\mathbf{z} \mid \mathbf{x}) = \frac{p(\mathbf{x} \mid \mathbf{z}) p(\mathbf{z})}{p(\mathbf{x})}, \qquad p(\mathbf{x}) = \int p(\mathbf{x}, \mathbf{z}) d\mathbf{z}.$$
 The integral is intractable in most models, and so is the posterior.
 
