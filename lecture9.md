@@ -163,10 +163,20 @@ $$\nabla\_{\mathbf{m}} \mathcal{L} = -\boldsymbol{\Lambda} (\mathbf{m} - \boldsy
 
 class: middle
 
-The mean field captures the posterior means exactly. Its variances $1 / \Lambda\_{jj}$ are conditional variances. With $\mathbf{z}\_{-j}$, all the latent variables but $z\_j$, held fixed,
-$$\log p(\mathbf{z} \mid \mathbf{x}) = -\frac{1}{2} \Lambda\_{jj} z\_j^2 + (\text{terms linear in } z\_j) + \text{const},$$
-the log density of a Gaussian in $z\_j$, so $\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] = 1 / \Lambda\_{jj}$.
-By the law of total variance,
+The mean field captures the posterior means exactly. Its variances $1 / \Lambda\_{jj}$ are conditional variances. Let $\mathbf{z}\_{-j}$ denote all the latent variables but $z\_j$. Since $p(\mathbf{z}\_{-j} \mid \mathbf{x})$ does not depend on $z\_j$,
+$$\begin{aligned}
+\log p(z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}) &= \log p(\mathbf{z} \mid \mathbf{x}) - \log p(\mathbf{z}\_{-j} \mid \mathbf{x}) \\\\
+&= -\frac{1}{2} (\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) + \text{const}.
+\end{aligned}$$
+Splitting the quadratic form into the terms that contain $z\_j$ and the others,
+$$(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) = \Lambda\_{jj} z\_j^2 + (\text{terms linear in } z\_j) + (\text{terms without } z\_j).$$
+As a function of $z\_j$, the log density is therefore quadratic with leading coefficient $-\frac{1}{2} \Lambda\_{jj}$. It is the log density of a Gaussian of variance $\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] = 1 / \Lambda\_{jj}$.
+
+---
+
+class: middle
+
+The marginal variance is larger. By the law of total variance,
 $$\Sigma\_{jj} = \mathbb{V}[z\_j \mid \mathbf{x}] = \mathbb{E}\left[\mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] + \mathbb{V}\left[\mathbb{E}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}]\right] \geq \frac{1}{\Lambda\_{jj}},$$
 with equality only when $z\_j$ is uncorrelated with the others. Every mean-field variance is therefore too small.
 
