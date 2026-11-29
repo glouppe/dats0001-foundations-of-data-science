@@ -71,7 +71,7 @@ class: middle
 
 ## Evidence lower bound
 
-The reverse divergence still involves the posterior. Expanding it with Bayes' rule,
+Expanding the reverse divergence with Bayes' rule,
 $$\begin{aligned}
 \text{KL}(q(\mathbf{z}) \\| p(\mathbf{z} \mid \mathbf{x})) &= \mathbb{E}\_{q(\mathbf{z})}\left[\log q(\mathbf{z}) - \log p(\mathbf{z} \mid \mathbf{x})\right] \\\\
 &= \mathbb{E}\_{q(\mathbf{z})}\left[\log q(\mathbf{z}) - \log p(\mathbf{x}, \mathbf{z})\right] + \log p(\mathbf{x}) \\\\
