@@ -140,11 +140,13 @@ $$\mathbf{m} = \boldsymbol{\mu}, \qquad -\Lambda\_{jj} s\_j + \frac{1}{s\_j} = 0
 
 class: middle
 
-The mean field captures the posterior means exactly. Its variances $1 / \Lambda\_{jj}$ are the variances of each $z\_j$ given all the other variables. They are never larger than the marginal variances $\Sigma\_{jj}$, and equal only when $z\_j$ is uncorrelated with the others.
+The mean field captures the posterior means exactly. Its variances are
+$$\frac{1}{\Lambda\_{jj}} = \mathbb{V}[z\_j \mid \mathbf{z}\_{-j}, \mathbf{x}] \leq \mathbb{V}[z\_j \mid \mathbf{x}] = \Sigma\_{jj},$$
+with $\mathbf{z}\_{-j}$ all the latent variables but $z\_j$. The mean field keeps the spread of $z\_j$ with the others fixed, which is smaller when they are correlated.
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
-.center[The mean-field Gaussian for a correlated Gaussian posterior. <br>It misses the correlation, and it is too narrow in every direction.]
+.center[The mean-field Gaussian for a correlated Gaussian posterior.]
 
 ---
 
