@@ -125,9 +125,7 @@ Independence makes $q$ easy to sample and to evaluate, but it cannot represent c
 
 class: middle
 
-## Mean field is overconfident
-
-Fitted to a correlated posterior, the mean field gets the means right. It misses the correlations, and it underestimates every variance.
+Fitted to a correlated posterior, the mean field gets the means right. It misses the correlations, and it underestimates every variance, so it is overconfident.
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
