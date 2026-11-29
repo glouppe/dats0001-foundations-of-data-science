@@ -125,7 +125,7 @@ Independence makes $q$ easy to sample and to evaluate, but it cannot represent c
 
 class: middle
 
-Fitted to a correlated posterior, the mean field gets the means right. However, it misses the correlations, and it underestimates every variance, so it is .bold[overconfident].
+Fitted to a correlated posterior, the mean field gets the means right. However, it misses the correlations and .bold[underestimates] every variance.
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
