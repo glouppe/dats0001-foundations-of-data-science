@@ -276,7 +276,7 @@ class: middle
 
 ## Step 2: Gaussian family
 
-In $\mathbb{R}^m$, the variational family is Gaussian, with variational parameters $\phi$.
+In $\mathbb{R}^m$, the variational family is chosen to be Gaussian, with variational parameters $\phi$.
 - Mean field, $q(\boldsymbol{\zeta}; \phi) = \mathcal{N}(\boldsymbol{\zeta} \mid \boldsymbol{\mu}, \text{diag}(\boldsymbol{\sigma}^2))$, with $\phi = (\boldsymbol{\mu}, \boldsymbol{\sigma})$.
 - Full rank, $q(\boldsymbol{\zeta}; \phi) = \mathcal{N}(\boldsymbol{\zeta} \mid \boldsymbol{\mu}, \mathbf{L} \mathbf{L}^T)$, with $\phi = (\boldsymbol{\mu}, \mathbf{L})$ and $\mathbf{L}$ lower triangular.
 
