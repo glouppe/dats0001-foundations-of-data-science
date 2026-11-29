@@ -12,6 +12,67 @@ Prof. Gilles Louppe<br>
 
 class: middle
 
+# Amortized variational inference
+
+---
+
+class: middle
+
+## Amortized variational inference
+
+With $N$ observations $\mathbf{x}\_i$, each with its own latent variables $\mathbf{z}\_i$, VI fits one distribution $q(\mathbf{z}\_i)$ per observation.
+
+.bold[Amortized] VI instead trains one network $f(\mathbf{x}; \varphi)$ that maps any observation to the parameters of its variational distribution,
+$$q(\mathbf{z}\_i \mid \mathbf{x}\_i; \varphi) = q(\mathbf{z}\_i \mid f(\mathbf{x}\_i; \varphi)).$$
+The network is trained by maximizing the expected ELBO over observations,
+$$\varphi^\* = \arg\max\_\varphi \mathbb{E}\_{p(\mathbf{x})}\left[\mathbb{E}\_{q(\mathbf{z} \mid \mathbf{x}; \varphi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z} \mid \mathbf{x}; \varphi)\right]\right],$$
+estimated by averaging over the observations $\mathbf{x}\_1, \ldots, \mathbf{x}\_N$. Once trained, the variational distribution of a new observation costs one pass through the network.
+
+---
+
+class: middle
+
+## Normalizing flows
+
+A Gaussian is too simple for a curved posterior such as the projectile's. A .bold[normalizing flow] composes $K$ invertible networks, each also taking $\mathbf{x}$ as input,
+$$\mathbf{z}\_K = g\_K \circ \cdots \circ g\_1(\mathbf{z}\_0), \qquad \mathbf{z}\_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I}).$$
+By the change of variables,
+$$\log q(\mathbf{z}\_K \mid \mathbf{x}) = \log p(\mathbf{z}\_0) - \sum\_{k=1}^K \log \left| \det J\_{g\_k}(\mathbf{z}\_{k-1}) \right|.$$
+
+.center.width-70[![](figures/lec10/normalizing-flow.png)]
+
+.center[A Gaussian through two invertible functions.]
+
+---
+
+class: middle
+
+.italic[Example.] One conditional flow $q(v, \alpha \mid x; \varphi)$ for the projectile, trained with the expected ELBO over landing distances $x \sim p(x)$ simulated from the model.
+
+.center.width-70[![](figures/lec10/amortized-flow.png)]
+
+.center[The flow (blue) against MCMC (grey), for three landing distances. <br>Each posterior costs one pass through the flow, and follows the curved ridge.]
+
+---
+
+class: middle
+
+With model parameters $\theta$ shared by all observations, the network and the model are fitted together, by maximizing the expected ELBO in both,
+$$\varphi^\*, \theta^\* = \arg\max\_{\varphi, \theta} \mathbb{E}\_{p(\mathbf{x})}\left[\mathbb{E}\_{q(\mathbf{z} \mid \mathbf{x}; \varphi)}\left[\log p(\mathbf{x}, \mathbf{z} \mid \theta) - \log q(\mathbf{z} \mid \mathbf{x}; \varphi)\right]\right],$$
+estimated by averaging over the observations $\mathbf{x}\_1, \ldots, \mathbf{x}\_N$.
+
+---
+
+class: middle
+
+Maximizing the expected ELBO in both $\varphi$ and $\theta$ is variational EM. The network $f$ replaces the E-step, and gradient steps on $\theta$ replace the M-step. When $p(\mathbf{x} \mid \mathbf{z}, \theta)$ is also a neural network, the model is a .bold[variational autoencoder], with $q$ as encoder and $p(\mathbf{x} \mid \mathbf{z}, \theta)$ as decoder.
+
+.footnote[Credits: [Kingma and Welling](https://arxiv.org/abs/1312.6114), 2013.]
+
+---
+
+class: middle
+
 The parameters $\varphi$ of the inference model could be learned by maximizing the ELBO averaged over the dataset. 
 
 However, because we want to amortize inference, we can rewrite the objective as the minimization of the expected forward KL divergence over the observations,
