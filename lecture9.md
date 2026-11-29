@@ -325,11 +325,9 @@ class: middle
 
 ## VI or MCMC?
 
-MCMC samples the posterior, and becomes exact as the chains grow. VI optimizes over a family, and is only as good as the family: with the reverse divergence, it typically underestimates the variance.
+MCMC becomes exact as the chains grow. VI is only as good as its family, and typically underestimates the variance, but it is fast and scales to large data sets.
 
-VI is fast, and scales to large data sets with stochastic gradients. The Laplace approximation is another Gaussian approximation, fitted at the mode with the curvature there, where VI optimizes the ELBO.
-
-Calibration and posterior predictive checks apply to VI as to MCMC.
+Calibration and posterior predictive checks apply to both.
 
 ---
 
