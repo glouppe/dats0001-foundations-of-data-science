@@ -189,13 +189,11 @@ class: middle
 
 ## Step 1: unconstrained space
 
-Latent variables may be constrained, such as $v > 0$ and $0 < \alpha < \pi / 2$ for the projectile. A Gaussian puts mass everywhere, including where the prior is zero. ADVI therefore maps the latent variables to $\mathbb{R}^m$ with an invertible map $T$, as
-$$\boldsymbol{\zeta} = T(\mathbf{z}),$$
-for instance $\zeta = \log z$ for $z > 0$. Mapping the latent variables changes their density. The change of variables theorem tells how.
+A Gaussian puts mass where constrained latent variables cannot go, such as negative speeds for the projectile. ADVI maps them to $\mathbb{R}^m$ with an invertible $T$, as $\boldsymbol{\zeta} = T(\mathbf{z})$.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
-.center[A density on $z > 0$, and the density of $\zeta = \log z$, on the whole real line.]
+.center[A density on $z > 0$, and the density of $\zeta = \log z$. <br>The map changes the density.]
 
 ---
 
