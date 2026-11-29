@@ -194,7 +194,7 @@ class: middle
 
 ## Step 1: unconstrained space
 
-A Gaussian puts mass where constrained latent variables cannot go, such as negative speeds for the projectile. ADVI maps them to $\mathbb{R}^m$ with an invertible $T$, as $\boldsymbol{\zeta} = T(\mathbf{z})$.
+ADVI approximates the posterior with a Gaussian, which puts mass on all of $\mathbb{R}^m$. The latent variables are often constrained, as the speed of the projectile is positive. ADVI therefore maps them to $\mathbb{R}^m$ with an invertible $T$, as $\boldsymbol{\zeta} = T(\mathbf{z})$.
 
 .center.width-70[![](figures/lec9/advi-transform.png)]
 
