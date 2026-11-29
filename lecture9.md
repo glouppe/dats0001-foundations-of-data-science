@@ -176,10 +176,10 @@ class: middle
 
 ## Automatic differentiation variational inference
 
-For most models, such as the projectile, the ELBO has no closed form, and its optimum cannot be derived by hand as for the Gaussian posterior. .bold[Automatic differentiation variational inference] (ADVI) maximizes it by stochastic gradient ascent, for any model whose log density $\log p(\mathbf{x}, \mathbf{z})$ is written as a differentiable program. It proceeds in three steps.
-1. Map the latent variables to $\mathbb{R}^m$, where a Gaussian is a sensible family.
+For most models, such as the projectile, the ELBO has no closed form. ADVI maximizes it by stochastic gradient ascent, given only a differentiable $\log p(\mathbf{x}, \mathbf{z})$, in three steps.
+1. Map the latent variables to $\mathbb{R}^m$.
 2. Choose a Gaussian family in $\mathbb{R}^m$.
-3. Estimate the gradient of the ELBO by sampling, and follow it.
+3. Follow sampled gradients of the ELBO.
 
 .footnote[Credits: [Kucukelbir et al](https://arxiv.org/abs/1603.00788), 2016.]
 
