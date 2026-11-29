@@ -59,7 +59,11 @@ The KL divergence is not symmetric. The .bold[forward] divergence $\text{KL}(p(\
 
 .center.width-45[![](figures/lec9/kl-directions.png)]
 
-.center[The Gaussian closest to a two-mode $p$ in each direction. <br>The forward divergence covers both modes; the reverse one settles on one.]
+.center[
+
+A two-mode $p$, and the Gaussians $q$ that minimize each divergence. <br>$\text{KL}(p \\| q)$ spreads $q$ over both modes, $\text{KL}(q \\| p)$ settles on one of them.
+
+]
 
 ---
 
