@@ -87,7 +87,17 @@ class: middle
 
 ## Variational family
 
-The family $\mathcal{Q} = \\{ q(\mathbf{z}; \phi) : \phi \in \Phi \\}$ is indexed by .bold[variational parameters] $\phi$, and VI maximizes the ELBO over them,
+A .bold[variational family] is a parametric family of distributions over $\mathbf{z}$,
+$$\mathcal{Q} = \\{ q(\mathbf{z}; \phi) : \phi \in \Phi \\},$$
+indexed by .bold[variational parameters] $\phi$. For instance, the Gaussians $\mathcal{N}(\mathbf{z} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma})$, with $\phi = (\boldsymbol{\mu}, \boldsymbol{\Sigma})$.
+
+Its members must be easy to sample from and to evaluate, since the ELBO is an expectation over $q$ of $\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z})$.
+
+---
+
+class: middle
+
+VI maximizes the ELBO over the variational parameters,
 $$\phi^\* = \arg\max\_\phi \mathcal{L}(\phi), \qquad \mathcal{L}(\phi) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z}; \phi)\right].$$
 
 .center.width-45[![](figures/lec9/variational-family.png)]
