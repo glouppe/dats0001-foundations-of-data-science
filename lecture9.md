@@ -129,7 +129,7 @@ Fitted to a correlated posterior, the mean field gets the means right. However, 
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
-.center[The mean-field Gaussian for a correlated Gaussian posterior.]
+.center[The mean-field Gaussian for a correlated Gaussian posterior. <br>Too narrow in every direction, it is overconfident.]
 
 ---
 
