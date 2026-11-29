@@ -129,11 +129,7 @@ Fitted to a correlated posterior, the mean field gets the means right. However, 
 
 .center.width-45[![](figures/lec9/mean-field.png)]
 
-.center[
-
-The mean-field Gaussian for a correlated Gaussian posterior. <br>As narrow as a slice of the posterior, it is overconfident.
-
-]
+.center[The mean-field Gaussian for a correlated Gaussian posterior. <br>Too narrow in every direction, it is overconfident.]
 
 ---
 
@@ -167,25 +163,17 @@ $$\nabla\_{\mathbf{m}} \mathcal{L} = -\boldsymbol{\Lambda} (\mathbf{m} - \boldsy
 
 class: middle
 
-The mean field captures the posterior means exactly. Its variances are too small because the reverse divergence
-$$\text{KL}(q \Vert p) = \mathbb{E}\_{q(\mathbf{z}; \phi)}\left[\log q(\mathbf{z}; \phi) - \log p(\mathbf{z} \mid \mathbf{x})\right]$$
-is large wherever $q$ puts mass and $p(\mathbf{z} \mid \mathbf{x})$ is small. An axis-aligned $q$ must stay inside the tilted posterior, so it is narrow in every direction.
-
-With two latent variables, its width is that of a slice of the posterior. With $z\_2$ fixed, only the first two terms of
-$$(\mathbf{z} - \boldsymbol{\mu})^T \boldsymbol{\Lambda} (\mathbf{z} - \boldsymbol{\mu}) = \Lambda\_{11} (z\_1 - \mu\_1)^2 + 2 \Lambda\_{12} (z\_1 - \mu\_1)(z\_2 - \mu\_2) + \Lambda\_{22} (z\_2 - \mu\_2)^2$$
-vary with $z\_1$. The slice $p(z\_1 \mid z\_2, \mathbf{x})$ is therefore a Gaussian of variance $1 / \Lambda\_{11}$, which is the mean-field variance $s\_1^2$.
-
----
-
-class: middle
-
-The slice is narrower than the whole posterior. With standard deviations $\sigma\_1, \sigma\_2$ and correlation $\rho$,
-$$\boldsymbol{\Sigma} = \begin{pmatrix} \sigma\_1^2 & \rho \sigma\_1 \sigma\_2 \\\\ \rho \sigma\_1 \sigma\_2 & \sigma\_2^2 \end{pmatrix}, \qquad \det \boldsymbol{\Sigma} = \sigma\_1^2 \sigma\_2^2 (1 - \rho^2).$$
-Inverting the $2 \times 2$ matrix gives
-$$\boldsymbol{\Lambda} = \boldsymbol{\Sigma}^{-1} = \frac{1}{\det \boldsymbol{\Sigma}} \begin{pmatrix} \sigma\_2^2 & -\rho \sigma\_1 \sigma\_2 \\\\ -\rho \sigma\_1 \sigma\_2 & \sigma\_1^2 \end{pmatrix},$$
-so that
-$$s\_1^2 = \frac{1}{\Lambda\_{11}} = \frac{\det \boldsymbol{\Sigma}}{\sigma\_2^2} = \sigma\_1^2 (1 - \rho^2) \leq \sigma\_1^2 = \mathbb{V}[z\_1 \mid \mathbf{x}],$$
-with equality only when $\rho = 0$. The stronger the correlation, the smaller the variance. With $\rho = 0.9$, as in the figure, it falls from $\sigma\_1^2$ to $0.19 \sigma\_1^2$.
+The mean field captures the posterior means exactly. To compare its variances $s\_j^2 = 1 / \Lambda\_{jj}$ with the posterior variances $\Sigma\_{jj}$, let $\mathbf{e}\_j$ be the $j$-th basis vector, $\boldsymbol{\Sigma}^{1/2}$ the symmetric square root of $\boldsymbol{\Sigma}$, and
+$$\mathbf{a} = \boldsymbol{\Sigma}^{1/2} \mathbf{e}\_j, \qquad \mathbf{b} = \boldsymbol{\Sigma}^{-1/2} \mathbf{e}\_j.$$
+Then
+$$\begin{aligned}
+\mathbf{a}^T \mathbf{b} &= \mathbf{e}\_j^T \boldsymbol{\Sigma}^{1/2} \boldsymbol{\Sigma}^{-1/2} \mathbf{e}\_j = \mathbf{e}\_j^T \mathbf{e}\_j = 1, \\\\
+\mathbf{a}^T \mathbf{a} &= \mathbf{e}\_j^T \boldsymbol{\Sigma}^{1/2} \boldsymbol{\Sigma}^{1/2} \mathbf{e}\_j = \mathbf{e}\_j^T \boldsymbol{\Sigma} \mathbf{e}\_j = \Sigma\_{jj}, \\\\
+\mathbf{b}^T \mathbf{b} &= \mathbf{e}\_j^T \boldsymbol{\Sigma}^{-1/2} \boldsymbol{\Sigma}^{-1/2} \mathbf{e}\_j = \mathbf{e}\_j^T \boldsymbol{\Lambda} \mathbf{e}\_j = \Lambda\_{jj}.
+\end{aligned}$$
+By the Cauchy-Schwarz inequality, $(\mathbf{a}^T \mathbf{b})^2 \leq (\mathbf{a}^T \mathbf{a})(\mathbf{b}^T \mathbf{b})$, so $1 \leq \Sigma\_{jj} \Lambda\_{jj}$ and
+$$s\_j^2 = \frac{1}{\Lambda\_{jj}} \leq \Sigma\_{jj},$$
+with equality only when $z\_j$ is uncorrelated with the others. Every mean-field variance is too small.
 
 ---
 
