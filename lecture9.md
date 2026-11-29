@@ -18,10 +18,6 @@ Given observed variables $\mathbf{x}$ and latent variables $\mathbf{z}$, we want
 $$p(\mathbf{z} \mid \mathbf{x}) = \frac{p(\mathbf{x} \mid \mathbf{z}) p(\mathbf{z})}{p(\mathbf{x})}, \qquad p(\mathbf{x}) = \int p(\mathbf{x}, \mathbf{z}) d\mathbf{z}.$$
 The integral is intractable in most models, and so is the posterior.
 
----
-
-class: middle
-
 .info[
 
 In this lecture, the latent variables $\mathbf{z}$ gather all the unknowns, parameters included.
