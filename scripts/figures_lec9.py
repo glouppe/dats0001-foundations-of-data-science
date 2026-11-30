@@ -270,41 +270,37 @@ def change_of_variables_2d():
 def change_of_variables_density(azim=-75, elev=22):
     """The change of variables in 3D, for a map that halves z_1, T(z) = (z_1 / 2, z_2), applied to
     a Gaussian p(z) of sd .8: p(z) and p(zeta) = 2 p(z) as surfaces over their planes, at the same
-    scales, and the columns under the density over a small square and over its image. Seen across
-    z_1, the column over the image is half as wide, twice as tall and as deep: the same volume
-    (mass)."""
+    scales, and the columns over a small square and over its image, as tall as the density there.
+    Seen across z_1, the column over the image is half as wide, twice as tall and as deep: the
+    same volume (mass)."""
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
     f = lambda u1, u2: (u1 / 2, u2)
     det = .5
     p = lambda u1, u2: np.exp(-(u1 ** 2 + u2 ** 2) / (2 * .8 ** 2)) / (2 * np.pi * .8 ** 2)
-    g = np.linspace(-2.2, 2.2, 45)
+    g = np.linspace(-2.2, 2.2, 23)
     g1, g2 = np.meshgrid(g, g)
-    u0, h = np.array([.3, -1.1]), .6
-    sq = np.array([[0, 0], [h, 0], [h, h], [0, h], [0, 0]]) + u0
-    side = np.concatenate([np.linspace(sq[k], sq[k + 1], 20)[:-1] for k in range(4)])
-    s1, s2 = np.meshgrid(*[np.linspace(0, h, 15)] * 2)
-    s1, s2 = s1 + u0[0], s2 + u0[1]
-    # each column: the region at the bottom, the density on top, walls following the density
-    panels = [(g1, g2, p(g1, g2), side.T, p(*side.T), (s1, s2, p(s1, s2)), r"$p(\mathbf{z})$"),
-              (*f(g1, g2), p(g1, g2) / det, np.array(f(*side.T)), p(*side.T) / det,
-               (*f(s1, s2), p(s1, s2) / det), r"$p(\boldsymbol{\zeta})$")]
+    # the small square is one cell of the drawn grid (every other line, .4 apart), small enough
+    # for the density to be about constant on it: each column is a prism as tall as the density
+    u0, h = np.array([-.2, -.2]), .4       # the cell at the peak, where the density is flattest
+    sq = np.array([[0, 0], [h, 0], [h, h], [0, h]]) + u0
+    c = u0      # the four corners of the cell share one density, on which the column ends
+    panels = [(g1, g2, p(g1, g2), sq.T, p(*c), r"$p(\mathbf{z})$"),
+              (*f(g1, g2), p(g1, g2) / det, np.array(f(*sq.T)), p(*c) / det,
+               r"$p(\boldsymbol{\zeta})$")]
     fig = plt.figure(figsize=(W, .5 * W), dpi=200)
-    for k, (X, Y, Z, (bx, by), bz, top, title) in enumerate(panels):
+    for k, (X, Y, Z, (bx, by), height, title) in enumerate(panels):
         ax = fig.add_subplot(1, 2, k + 1, projection="3d", computed_zorder=False)
-        ax.plot_wireframe(X, Y, Z, rstride=3, cstride=3, color=LIGHT, lw=.5)
-        n = len(bx)
-        walls = [[(bx[i], by[i], 0), (bx[(i + 1) % n], by[(i + 1) % n], 0),
-                  (bx[(i + 1) % n], by[(i + 1) % n], bz[(i + 1) % n]), (bx[i], by[i], bz[i])]
-                 for i in range(n)]
-        tx, ty, tz = top
-        quads = [[(tx[a, b], ty[a, b], tz[a, b]), (tx[a, b + 1], ty[a, b + 1], tz[a, b + 1]),
-                  (tx[a + 1, b + 1], ty[a + 1, b + 1], tz[a + 1, b + 1]),
-                  (tx[a + 1, b], ty[a + 1, b], tz[a + 1, b])]
-                 for a in range(tx.shape[0] - 1) for b in range(tx.shape[1] - 1)]
+        ax.plot_wireframe(X, Y, Z, rstride=2, cstride=2, color=LIGHT, lw=.5)
+        walls = [[(bx[i], by[i], 0), (bx[i - 3], by[i - 3], 0), (bx[i - 3], by[i - 3], height),
+                  (bx[i], by[i], height)] for i in range(4)]
+        top = [list(zip(bx, by, np.full(4, height)))]
         # one collection, so that the walls and the top are sorted by depth together
-        colors = [ORANGE] * len(walls) + ["#f2b84b"] * len(quads)
-        ax.add_collection3d(Poly3DCollection(walls + quads, facecolors=colors,
-                                             edgecolors=colors, lw=.4))
+        colors = [ORANGE] * 4 + ["#f2b84b"]
+        ax.add_collection3d(Poly3DCollection(walls + top, facecolors=colors,
+                                             edgecolors="#a86a00", lw=.6))
+        front = np.searchsorted(g, u0[1] + 1e-9)    # grid rows in front of the column
+        ax.plot_wireframe(X[:front], Y[:front], Z[:front], rstride=2, cstride=2, color=LIGHT,
+                          lw=.5)
         ax.set_xlim(-2.2, 2.2)      # the same limits in both panels
         ax.set_ylim(-2.2, 2.2)
         ax.set_zlim(0, .5)
