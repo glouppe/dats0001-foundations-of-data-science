@@ -242,7 +242,7 @@ with $J\_T$ the Jacobian of $T$. A linear map scales volumes by the absolute val
 
 class: middle
 
-Both regions carry the same mass, $p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right| dV = p(\mathbf{z}) \, dV$. This gives the .bold[change of variables] theorem,
+Both regions carry the same mass, therefore $p(\mathbf{z}) \, dV = p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right| dV$. This gives the .bold[change of variables] theorem,
 $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1} \quad \Leftrightarrow \quad p(\mathbf{z}) = p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right|, \qquad \mathbf{z} = T^{-1}(\boldsymbol{\zeta}).$$
 
 .center.width-70[![](figures/lec9/change-of-variables-density.png)]
