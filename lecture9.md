@@ -245,6 +245,14 @@ class: middle
 Both regions carry the same mass, $p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right| dV = p(\mathbf{z}) \, dV$. This gives the .bold[change of variables] theorem,
 $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1} \quad \Leftrightarrow \quad p(\mathbf{z}) = p(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right|, \qquad \mathbf{z} = T^{-1}(\boldsymbol{\zeta}).$$
 
+.center.width-70[![](figures/lec9/change-of-variables-density.png)]
+
+.center[
+
+A Gaussian $p(\mathbf{z})$ and the density of $\boldsymbol{\zeta} = T(\mathbf{z})$, with the same shading. <br>The square and its image carry the same mass.
+
+]
+
 ---
 
 class: middle

@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.patches import Ellipse  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 from scipy.stats import norm  # noqa: E402
@@ -266,6 +267,48 @@ def change_of_variables_2d():
     save(fig, "change-of-variables-2d.png")
 
 
+def change_of_variables_density():
+    """The map T of change_of_variables_2d applied to a Gaussian p(z) of sd .8: p(z) and the
+    density p(zeta) = p(z) / |det J_T(z)| at zeta = T(z), shaded with the same levels, with the
+    small square and its image, which carry the same mass."""
+    f = lambda u1, u2: (u1 + .35 * np.sin(1.3 * u2), u2 + .25 * u1 ** 2)
+    g = np.linspace(-2.4, 2.4, 401)
+    g1, g2 = np.meshgrid(g, g)
+    pz = np.exp(-(g1 ** 2 + g2 ** 2) / (2 * .8 ** 2)) / (2 * np.pi * .8 ** 2)
+    det = 1 - .35 * 1.3 * np.cos(1.3 * g2) * .5 * g1
+    levels = np.linspace(0, (pz / det).max() * 1.01, 10)[1:]
+    cmap = LinearSegmentedColormap.from_list("density", ["#f3f5f6", "#7d8a94"])
+    fig, (left, right) = plt.subplots(1, 2, figsize=(W, .4 * W), dpi=200)
+    left.contourf(g1, g2, pz, levels=levels, cmap=cmap)
+    right.tricontourf(*[a.ravel() for a in f(g1, g2)], (pz / det).ravel(), levels=levels,
+                      cmap=cmap)
+    u0, h = np.array([.5, .5]), .5
+    sq = np.array([[0, 0], [h, 0], [h, h], [0, h], [0, 0]]) + u0
+    left.fill(*sq.T, facecolor="none", edgecolor=ORANGE, lw=2)
+    side = np.concatenate([np.linspace(sq[k], sq[k + 1], 30) for k in range(4)])
+    right.fill(*f(*side.T), facecolor="none", edgecolor=ORANGE, lw=2)
+    left.text(u0[0] + h + .1, u0[1] + h / 2, r"$p(\mathbf{z}) \, dV$", color=ORANGE,
+              va="center")
+    image = np.array(f(*side.T))
+    right.text(image[0].max() + .1, image[1].mean(),
+               r"$p(\boldsymbol{\zeta}) \, |\det J_T(\mathbf{z})| \, dV$", color=ORANGE,
+               va="center")
+    left.text(0, 2.05, r"$p(\mathbf{z})$", ha="center", va="bottom", color=GREY)
+    right.text(0, 2.05, r"$p(\boldsymbol{\zeta})$", ha="center", va="bottom", color=GREY)
+    left.set_xlim(-2, 3.3)
+    left.set_ylim(-2, 2.5)
+    right.set_xlim(-2, 3.7)
+    right.set_ylim(-2, 2.5)
+    for ax in (left, right):
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for side_ in ("left", "bottom", "right", "top"):
+            ax.spines[side_].set_visible(False)
+    fig.tight_layout()
+    save(fig, "change-of-variables-density.png")
+
+
 def advi_transform():
     """A density on z > 0 (a Gamma), and the same density in zeta = log z, on the whole line,
     by the change of variables p(zeta) = p(z) z."""
@@ -461,6 +504,7 @@ if __name__ == "__main__":
     mean_field()
     change_of_variables()
     change_of_variables_2d()
+    change_of_variables_density()
     advi_transform()
     projectile_setup()
     projectile_zeta()
