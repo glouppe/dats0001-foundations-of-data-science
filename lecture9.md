@@ -257,7 +257,11 @@ A Gaussian $p(\mathbf{z})$, and the density of $\boldsymbol{\zeta} = T(\mathbf{z
 
 class: middle
 
-ADVI reparameterizes $\mathbf{z}$. It draws $\boldsymbol{\zeta} \sim q(\boldsymbol{\zeta})$ and sets $\mathbf{z} = T^{-1}(\boldsymbol{\zeta})$. By the theorem, the density of $\mathbf{z}$ is $q(\mathbf{z}) = q(\boldsymbol{\zeta}) \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|^{-1}$, and the ELBO becomes an expectation over $\boldsymbol{\zeta}$,
+ADVI reparameterizes $\mathbf{z}$. It draws $\boldsymbol{\zeta} \sim q(\boldsymbol{\zeta})$ and sets $\mathbf{z} = T^{-1}(\boldsymbol{\zeta})$. By the theorem, the density of $\mathbf{z}$ is $q(\mathbf{z}) = q(\boldsymbol{\zeta}) \left| \det J\_T(\mathbf{z}) \right|$.
+
+Since ADVI evaluates $T^{-1}$, we write this Jacobian in terms of $T^{-1}$. Differentiating $T(T^{-1}(\boldsymbol{\zeta})) = \boldsymbol{\zeta}$ with the chain rule, as in one dimension,
+$$J\_T(\mathbf{z}) \, J\_{T^{-1}}(\boldsymbol{\zeta}) = I \quad \Rightarrow \quad \left| \det J\_T(\mathbf{z}) \right| = \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right|^{-1}.$$
+The ELBO becomes an expectation over $\boldsymbol{\zeta}$,
 $$\begin{aligned}
 \mathcal{L}(q) &= \mathbb{E}\_{q(\mathbf{z})}\left[\log p(\mathbf{x}, \mathbf{z}) - \log q(\mathbf{z})\right] \\\\
 &= \mathbb{E}\_{q(\boldsymbol{\zeta})}\left[\log p(\mathbf{x}, T^{-1}(\boldsymbol{\zeta})) + \log \left| \det J\_{T^{-1}}(\boldsymbol{\zeta}) \right| - \log q(\boldsymbol{\zeta})\right].
