@@ -284,11 +284,11 @@ def change_of_variables_density(azim=-75, elev=22):
     u0, h = np.array([-.2, -.2]), .4       # the cell at the peak, where the density is flattest
     sq = np.array([[0, 0], [h, 0], [h, h], [0, h]]) + u0
     c = u0      # the four corners of the cell share one density, on which the column ends
-    panels = [(g1, g2, p(g1, g2), sq.T, p(*c), r"$p(\mathbf{z})$"),
+    panels = [(g1, g2, p(g1, g2), sq.T, p(*c), r"$p(\mathbf{z})$", r"$dV$"),
               (*f(g1, g2), p(g1, g2) / det, np.array(f(*sq.T)), p(*c) / det,
-               r"$p(\boldsymbol{\zeta})$")]
+               r"$p(\boldsymbol{\zeta})$", r"$|\det J_T(\mathbf{z})| \, dV$")]
     fig = plt.figure(figsize=(W, .5 * W), dpi=200)
-    for k, (X, Y, Z, (bx, by), height, title) in enumerate(panels):
+    for k, (X, Y, Z, (bx, by), height, title, area) in enumerate(panels):
         ax = fig.add_subplot(1, 2, k + 1, projection="3d", computed_zorder=False)
         ax.plot_wireframe(X, Y, Z, rstride=2, cstride=2, color=LIGHT, lw=.5)
         walls = [[(bx[i], by[i], 0), (bx[i - 3], by[i - 3], 0), (bx[i - 3], by[i - 3], height),
@@ -301,6 +301,8 @@ def change_of_variables_density(azim=-75, elev=22):
         front = np.searchsorted(g, u0[1] + 1e-9)    # grid rows in front of the column
         ax.plot_wireframe(X[:front], Y[:front], Z[:front], rstride=2, cstride=2, color=LIGHT,
                           lw=.5)
+        ax.text(bx.max() + .15, by.min() - .15, 0, area, color=ORANGE, ha="left", va="top",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1))
         ax.set_xlim(-2.2, 2.2)      # the same limits in both panels
         ax.set_ylim(-2.2, 2.2)
         ax.set_zlim(0, .5)
