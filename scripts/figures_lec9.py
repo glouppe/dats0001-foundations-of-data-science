@@ -267,45 +267,43 @@ def change_of_variables_2d():
     save(fig, "change-of-variables-2d.png")
 
 
-def change_of_variables_density():
-    """The map T of change_of_variables_2d applied to a Gaussian p(z) of sd .8: p(z) and the
-    density p(zeta) = p(z) / |det J_T(z)| at zeta = T(z), shaded with the same levels, with the
-    small square and its image, which carry the same mass."""
-    f = lambda u1, u2: (u1 + .35 * np.sin(1.3 * u2), u2 + .25 * u1 ** 2)
-    g = np.linspace(-2.4, 2.4, 401)
+def change_of_variables_density(azim=-75, elev=22):
+    """The change of variables in 3D, for a map that halves z_1, T(z) = (z_1 / 2, z_2), applied to
+    a Gaussian p(z) of sd .8: p(z) and p(zeta) = 2 p(z) as surfaces over their planes, at the same
+    scales, and the columns over a small square and over its image. Seen across z_1, the column
+    over the image is half as wide, twice as tall and as deep: the same volume (mass)."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    f = lambda u1, u2: (u1 / 2, u2)
+    det = .5
+    p = lambda u1, u2: np.exp(-(u1 ** 2 + u2 ** 2) / (2 * .8 ** 2)) / (2 * np.pi * .8 ** 2)
+    g = np.linspace(-2.2, 2.2, 45)
     g1, g2 = np.meshgrid(g, g)
-    pz = np.exp(-(g1 ** 2 + g2 ** 2) / (2 * .8 ** 2)) / (2 * np.pi * .8 ** 2)
-    det = 1 - .35 * 1.3 * np.cos(1.3 * g2) * .5 * g1
-    levels = np.linspace(0, (pz / det).max() * 1.01, 10)[1:]
-    cmap = LinearSegmentedColormap.from_list("density", ["#f3f5f6", "#7d8a94"])
-    fig, (left, right) = plt.subplots(1, 2, figsize=(W, .4 * W), dpi=200)
-    left.contourf(g1, g2, pz, levels=levels, cmap=cmap)
-    right.tricontourf(*[a.ravel() for a in f(g1, g2)], (pz / det).ravel(), levels=levels,
-                      cmap=cmap)
-    u0, h = np.array([.5, .5]), .5
-    sq = np.array([[0, 0], [h, 0], [h, h], [0, h], [0, 0]]) + u0
-    left.fill(*sq.T, facecolor="none", edgecolor=ORANGE, lw=2)
-    side = np.concatenate([np.linspace(sq[k], sq[k + 1], 30) for k in range(4)])
-    right.fill(*f(*side.T), facecolor="none", edgecolor=ORANGE, lw=2)
-    left.text(u0[0] + h + .1, u0[1] + h / 2, r"$p(\mathbf{z}) \, dV$", color=ORANGE,
-              va="center")
-    image = np.array(f(*side.T))
-    right.text(image[0].max() + .1, image[1].mean(),
-               r"$p(\boldsymbol{\zeta}) \, |\det J_T(\mathbf{z})| \, dV$", color=ORANGE,
-               va="center")
-    left.text(0, 2.05, r"$p(\mathbf{z})$", ha="center", va="bottom", color=GREY)
-    right.text(0, 2.05, r"$p(\boldsymbol{\zeta})$", ha="center", va="bottom", color=GREY)
-    left.set_xlim(-2, 3.3)
-    left.set_ylim(-2, 2.5)
-    right.set_xlim(-2, 3.7)
-    right.set_ylim(-2, 2.5)
-    for ax in (left, right):
-        ax.set_aspect("equal")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for side_ in ("left", "bottom", "right", "top"):
-            ax.spines[side_].set_visible(False)
-    fig.tight_layout()
+    u0, h = np.array([.3, -1.1]), .6
+    sq = np.array([[0, 0], [h, 0], [h, h], [0, h]]) + u0
+    c = u0 + h / 2
+    panels = [(g1, g2, p(g1, g2), sq.T, p(*c), r"$p(\mathbf{z})$"),
+              (*f(g1, g2), p(g1, g2) / det, np.array(f(*sq.T)), p(*c) / det,
+               r"$p(\boldsymbol{\zeta})$")]
+    fig = plt.figure(figsize=(W, .5 * W), dpi=200)
+    for k, (X, Y, Z, (bx, by), height, title) in enumerate(panels):
+        ax = fig.add_subplot(1, 2, k + 1, projection="3d", computed_zorder=False)
+        ax.plot_wireframe(X, Y, Z, rstride=3, cstride=3, color=LIGHT, lw=.5)
+        n = len(bx)
+        walls = [[(bx[i], by[i], 0), (bx[(i + 1) % n], by[(i + 1) % n], 0),
+                  (bx[(i + 1) % n], by[(i + 1) % n], height), (bx[i], by[i], height)]
+                 for i in range(n)]
+        ax.add_collection3d(Poly3DCollection(walls, facecolor=ORANGE, edgecolor="#a86a00",
+                                             lw=.8, alpha=.9))
+        ax.add_collection3d(Poly3DCollection([list(zip(bx, by, np.full(n, height)))],
+                                             facecolor=ORANGE, edgecolor="#a86a00", lw=.8))
+        ax.set_xlim(-2.2, 2.2)      # the same limits in both panels
+        ax.set_ylim(-2.2, 2.2)
+        ax.set_zlim(0, .5)
+        ax.view_init(elev=elev, azim=azim)
+        ax.set_axis_off()
+        ax.set_box_aspect((1, 1, .6), zoom=1.15)
+        ax.set_title(title, y=.9)
+    fig.subplots_adjust(left=0, right=1, bottom=0, top=1, wspace=0)
     save(fig, "change-of-variables-density.png")
 
 

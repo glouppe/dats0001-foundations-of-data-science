@@ -249,7 +249,7 @@ $$p(\boldsymbol{\zeta}) = p(\mathbf{z}) \left| \det J\_T(\mathbf{z}) \right|^{-1
 
 .center[
 
-A Gaussian $p(\mathbf{z})$ and the density of $\boldsymbol{\zeta} = T(\mathbf{z})$, with the same shading. <br>The square and its image carry the same mass.
+A Gaussian $p(\mathbf{z})$, and the density of $\boldsymbol{\zeta} = T(\mathbf{z}) = (z\_1 / 2, z\_2)$. <br>The columns over the square and over its image have the same volume.
 
 ]
 
