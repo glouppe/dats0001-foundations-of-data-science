@@ -330,20 +330,19 @@ class: middle
 
 ## Normalizing flows
 
-A Gaussian is too simple for most posteriors. A .bold[normalizing flow] composes $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
-$$\theta = T\_K \circ \cdots \circ T\_1(u\_0), \qquad u\_0 \sim \mathcal{N}(0, I).$$
+A Gaussian is too simple for most posteriors. A .bold[normalizing flow] maps $\theta$ to a Gaussian variable $u$ through $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
+$$u = T\_K \circ \cdots \circ T\_1(\theta), \qquad u \sim \mathcal{N}(0, I).$$
 By the change of variables, its density is exact,
-$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_0 \mid 0, I) - \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|, \qquad u\_k = T\_k(u\_{k-1}).$$
+$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
+with $u\_0 = \theta$ and $u\_k = T\_k(u\_{k-1})$. Samples $\theta = T\_1^{-1} \circ \cdots \circ T\_K^{-1}(u)$ run the flow backwards.
 
 ---
 
 class: middle
 
-In one dimension, each step divides the density by the slope $T\_k'$.
-
 .center.width-100[![](figures/lec10/normalizing-flow.png)]
 
-.center[A Gaussian through two invertible functions.]
+.center[A density on $\theta$, mapped to a Gaussian by two invertible functions.]
 
 ---
 
@@ -373,8 +372,8 @@ class: middle
 </video>
 ]
 
-The flow maps $\theta$ to a Gaussian in three steps $t\_1, t\_2, t\_3$, conditioned on features $h(x)$ of the spectrum,
-$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(t\_3 \circ t\_2 \circ t\_1(\theta) \mid 0, I) + \sum\_{k=1}^{3} \log \left| \det J\_{t\_k} \right|.$$
+The flow maps $\theta$ to a Gaussian in three steps $T\_1, T\_2, T\_3$, conditioned on features $h(x)$ of the spectrum,
+$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(T\_3 \circ T\_2 \circ T\_1(\theta) \mid 0, I) + \sum\_{k=1}^{3} \log \left| \det J\_{T\_k} \right|.$$
 
 ---
 
