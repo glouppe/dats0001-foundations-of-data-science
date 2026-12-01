@@ -580,3 +580,198 @@ img {
 .overlay .katex {
     color: #fff;
 }
+
+/* Lecture 10 (from the Exomints 2026 tutorial) --------------------------------- */
+
+/* Full-slide video background, with a caption box over it */
+.bg-video video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay-box {
+    position: absolute;
+    z-index: 1;
+    width: 45%;
+    padding: 0.9em 1.1em;
+    background: rgba(10, 20, 30, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 6px;
+    color: white;
+    font-size: 0.85em;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.overlay-box p {
+    margin: 0;
+}
+
+.overlay-box .katex {
+    color: white;
+}
+
+.overlay-title {
+    display: block;
+    font-family: Roboto, sans-serif;
+    font-weight: 900;
+    font-size: 1.9em;
+    line-height: 1.1;
+    margin-bottom: 0.4em;
+}
+
+.overlay-top-left {
+    left: 2.5em;
+    top: 2em;
+}
+
+.overlay-top-right {
+    right: 2.5em;
+    top: 2em;
+}
+
+.overlay-bottom-left {
+    left: 2.5em;
+    bottom: 3.2em;
+}
+
+/* anchored from the top, so that the title stays put from one slide to the next */
+.overlay-intro {
+    left: 2.5em;
+    top: 70%;
+}
+
+.narrow-box {
+    width: 40%;
+}
+
+.exo-spectrum {
+    width: 32%;
+    top: 1em;
+    padding: 0.3em 0.5em;
+}
+
+.exo-spectrum img {
+    width: 100%;
+    display: block;
+}
+
+.black-slide .footnote {
+    z-index: 1;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 1), 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Generation and inference arrows around the table of the three examples */
+.flow {
+    display: block;
+    position: relative;
+    margin: 0 4% 1.2em;
+    padding-bottom: 0.3em;
+    text-align: center;
+    font-size: 0.8em;
+    color: #555;
+    border-bottom: 3px solid #888;
+}
+
+.flow::after {
+    content: "";
+    position: absolute;
+    bottom: -9.5px;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
+.flow-right::after {
+    right: -3px;
+    border-left: 14px solid #888;
+}
+
+.flow-left::after {
+    left: -3px;
+    bottom: auto;
+    top: -9.5px;
+    border-right: 14px solid #888;
+}
+
+.flow-left {
+    margin-top: 1.4em;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    padding-top: 0.3em;
+    border-bottom: none;
+    border-top: 3px solid #888;
+}
+
+.recipe {
+    font-size: 0.85em;
+}
+
+.recipe .grid {
+    padding: 0.15em 0;
+}
+
+.icons img {
+    height: 2.2em;
+    margin: 0 0.15em 0.3em;
+}
+
+/* the animations of the toy simulator, all at the same size */
+video.anim {
+    width: 95%;
+}
+
+/* three estimators of the evidence, one per row */
+.evidence-rows > div {
+    display: flex;
+    align-items: center;
+}
+
+.evidence-rows > div > span {
+    flex: 0 0 30%;
+    color: #555;
+}
+
+.evidence-rows .katex-display {
+    flex: 1;
+    margin: 0.15em 0;
+    text-align: left;
+}
+
+.evidence-rows .katex-display > .katex {
+    text-align: left;
+    font-size: 15pt;
+}
+
+/* take-homes over a dark video */
+.punch {
+    position: relative;
+    z-index: 1;
+    margin: 0 1.5em;
+    font-family: Roboto, sans-serif;
+    font-weight: 300;
+    font-size: 1.25em;
+    line-height: 1.3;
+    color: white;
+    text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+.punch p {
+    margin: 0 0 0.75em 0;
+}
+
+.punch .katex {
+    color: white;
+}
+
+.punch-title {
+    display: block;
+    font-family: Lato, sans-serif;
+    font-weight: 900;
+    font-size: 1.3em;
+    margin-bottom: 0.4em;
+}

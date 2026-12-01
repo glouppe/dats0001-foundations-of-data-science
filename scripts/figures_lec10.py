@@ -27,7 +27,7 @@ def save(fig, name):
 
 
 def normalizing_flow():
-    """z_0 ~ N(0, 1) through two invertible functions: the density after each one, by the change
+    """u_0 ~ N(0, 1) through two invertible functions: the density after each one, by the change
     of variables, divided by the derivative of each function along the way."""
     f1 = lambda u: u + .8 * np.tanh(2 * u)
     df1 = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
@@ -39,7 +39,7 @@ def normalizing_flow():
     z2, d2 = f2(z1), d1 / df2(z1)
     fig, axes = plt.subplots(1, 3, figsize=(W, W / 3 + .3), dpi=200, sharey=True)
     for ax, (z, d), title in zip(axes, [(z0, d0), (z1, d1), (z2, d2)],
-                                 [r"$p(z_0)$", r"$q(z_1)$, $z_1 = g_1(z_0)$", r"$q(z_2)$, $z_2 = g_2(z_1)$"]):
+                                 [r"$p(u_0)$", r"$q(u_1)$, $u_1 = g_1(u_0)$", r"$q(u_2)$, $u_2 = g_2(u_1)$"]):
         ax.fill_between(z, d, color=BLUE, alpha=.25, lw=0)
         ax.plot(z, d, color=BLUE, lw=1.6)
         ax.set_title(title)
@@ -117,6 +117,44 @@ def amortized_flow(xs=(2., 4., 6.)):
     save(fig, "amortized-flow.png")
 
 
+def box_loop():
+    """Box's loop of lecture 1 (build, compute, critique, repeat), with the lectures of the course placed on it: the data (2, 3), building
+    models (4, 5, and the simulators of 10), computing posteriors (6, 8, 9, 10), criticizing them (7, and
+    the checks of 6 and 10), and the revision of the model."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(W * 100 / 70, W * 100 / 70 * .425), dpi=200)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(2.5, 45)
+    ax.set_axis_off()
+    FILL, EDGE = "#e3ecee", "#b8c6ca"
+    boxes = {
+        "data": (37, 34, 26, 10, "Data", ["L2 Data and exploration", "L3 Visualization"]),
+        "build": (1, 13, 30, 15, "Build", ["L4 Latent variable models", "L5 State-space models",
+                                           "L10 Simulators"]),
+        "compute": (35, 13, 30, 15, "Compute", ["L6 Markov chain Monte Carlo", "L8 Expectation-Maximization",
+                                                "L9 Variational inference", "L10 Simulation-based inference"]),
+        "critique": (69, 13, 30, 15, "Critique", ["L6 Calibration", "L7 Model criticism and comparison",
+                                                  "L10 Calibration and checks"]),
+    }
+    for x, y, w, h, title, lines in boxes.values():
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=FILL, ec=EDGE))
+        ax.text(x + w / 2, y + h - 2.2, title, ha="center", va="top", fontsize=12, fontweight="bold")
+        for k, line in enumerate(lines):
+            ax.text(x + w / 2, y + h - 6.2 - 2.3 * k, line, ha="center", va="center", fontsize=9)
+    arrow = dict(arrowstyle="-|>", color="#777", lw=1.4, mutation_scale=12, shrinkA=0, shrinkB=0)
+    ax.annotate("", (35, 20.5), (31, 20.5), arrowprops=arrow)
+    ax.annotate("", (69, 20.5), (65, 20.5), arrowprops=arrow)
+    ax.annotate("", (50, 28), (50, 34), arrowprops=arrow)
+    ax.annotate("", (84, 28), (84, 39), arrowprops=dict(arrow, connectionstyle="angle,angleA=0,angleB=90,rad=0"))
+    ax.plot([63, 84], [39, 39], color="#777", lw=1.4)
+    ax.plot([84, 84, 16], [13, 6, 6], color="#777", lw=1.4)
+    ax.annotate("", (16, 13), (16, 6), arrowprops=arrow)
+    ax.text(50, 4.8, "Revise the model", ha="center", va="top", fontsize=10, color="#777")
+    fig.tight_layout(pad=.2)
+    save(fig, "box-loop.png")
+
+
 if __name__ == "__main__":
     normalizing_flow()
     amortized_flow()
+    box_loop()
