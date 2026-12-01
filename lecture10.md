@@ -330,7 +330,7 @@ class: middle
 
 ## Normalizing flows
 
-A Gaussian is too simple for most posteriors. A .bold[normalizing flow] composes $K$ invertible networks $T\_k$, each also taking $x$ as input,
+A Gaussian is too simple for most posteriors. A .bold[normalizing flow] composes $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
 $$\theta = T\_K \circ \cdots \circ T\_1(u\_0), \qquad u\_0 \sim \mathcal{N}(0, I).$$
 By the change of variables, its density is exact,
 $$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_0 \mid 0, I) - \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|, \qquad u\_k = T\_k(u\_{k-1}).$$
