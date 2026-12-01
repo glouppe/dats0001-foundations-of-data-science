@@ -442,7 +442,7 @@ class: middle
 
 ## Neural ratio estimation
 
-By Bayes' rule, the posterior is the prior times a ratio,
+An alternative to NPE learns a ratio instead of the posterior. By Bayes' rule,
 $$p(\theta \mid x) = p(\theta) \, r(x \mid \theta), \qquad r(x \mid \theta) = \frac{p(x \mid \theta)}{p(x)}.$$
 
 .bold[Neural ratio estimation] (NRE) learns $r$ with a classifier $d(\theta, x)$. The classifier tells joint pairs $(\theta, x) \sim p(\theta, x)$ (label 1) from independent pairs $(\theta, x) \sim p(\theta) p(x)$ (label 0), obtained by shuffling the $\theta$ of the simulated pairs. MCMC then samples $p(\theta) \, r(x \mid \theta)$.
