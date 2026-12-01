@@ -410,7 +410,7 @@ class: middle
 
 ## Amortization
 
-Once trained, the network gives the posterior of any new spectrum in a fraction of a second.
+Once trained, the network gives any posterior in a fraction of a second.
 
 .center[
 <video poster="figures/lec10/toy-gallery.png" muted loop autoplay playsinline class="anim">
@@ -424,7 +424,7 @@ class: middle
 
 ## Results on the toy problem
 
-We observe a spectrum $x\_\text{obs}$, simulated from parameters $\theta^\star$ hidden from the methods.
+A spectrum $x\_\text{obs}$, simulated from hidden parameters $\theta^\star$.
 
 .center.width-100[![](figures/lec10/toy-xobs.png)]
 
@@ -435,59 +435,6 @@ class: middle
 .center.width-65[![](figures/lec10/toy-corner.png)]
 
 .center[NPE and MCMC agree, and both contain $\theta^\star$.]
-
----
-
-class: middle
-
-## Beyond normalizing flows
-
-A continuous flow replaces the chain of invertible functions by a vector field, given by an unconstrained network. It is more flexible, and scales better to many parameters.
-
-.grid[
-.kol-1-2[.center.width-100[![](figures/lec10/gebhard-dnf.png)]]
-.kol-1-2[.center.width-100[![](figures/lec10/gebhard-cnf.png)]]
-]
-.grid[
-.kol-1-2[.center[Discrete flow (NPE)]]
-.kol-1-2[.center[Continuous flow (FMPE)]]
-]
-
-.footnote[Credits: [Gebhard et al](https://arxiv.org/abs/2410.21477), 2025.]
-
----
-
-class: middle
-
-## Flow matching posterior estimation
-
-.center[
-<video poster="figures/lec10/fm-flow.png" muted loop autoplay playsinline class="anim" style="width: 80%;">
-<source src="figures/lec10/videos/fm-flow.mp4" type="video/mp4">
-</video>
-]
-
-<br>
-
-.center[
-
-Noise $\theta\_0 \sim \mathcal{N}(0, I)$ flows along a vector field $v\_\phi(\theta\_t, t; x)$, from $t = 0$ to $t = 1$, <br>where it follows the posterior $q\_\phi(\theta \mid x)$.
-
-]
-
----
-
-class: middle
-
-As for discrete flows, the density is exact,
-$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(\theta\_0 \mid 0, I) - \int\_0^1 \nabla \cdot v\_\phi(\theta\_t, t; x) \, dt,$$
-where $\theta\_0$ is the noise that $\theta$ flows back to at $t = 0$. The divergence $\nabla \cdot v\_\phi$, the trace of the Jacobian of $v\_\phi$, plays the role of the log-determinants.
-
-The vector field is trained by regression along straight paths $\theta\_t = (1 - t) \theta\_0 + t \theta$,
-$$\min\_\phi \mathbb{E}\_{t \sim \mathcal{U}(0, 1), \, \theta\_0 \sim \mathcal{N}(0, I), \, (\theta, x) \sim p(\theta, x)}\left[\left\Vert v\_\phi(\theta\_t, t; x) - (\theta - \theta\_0) \right\Vert^2\right],$$
-which requires no integration of the flow.
-
-.footnote[Credits: [Dax et al](https://arxiv.org/abs/2305.17161), 2023.]
 
 ---
 
@@ -644,6 +591,59 @@ class: middle
 ]
 
 .footnote[Credits: [Vasist et al](https://arxiv.org/abs/2507.12264), 2025. Observations from JWST, Hubble and Gemini.]
+
+---
+
+class: middle
+
+## Beyond normalizing flows
+
+A continuous flow replaces the chain of invertible functions by a vector field, given by an unconstrained network. It is more flexible, and scales better to many parameters.
+
+.grid[
+.kol-1-2[.center.width-100[![](figures/lec10/gebhard-dnf.png)]]
+.kol-1-2[.center.width-100[![](figures/lec10/gebhard-cnf.png)]]
+]
+.grid[
+.kol-1-2[.center[Discrete flow (NPE)]]
+.kol-1-2[.center[Continuous flow (FMPE)]]
+]
+
+.footnote[Credits: [Gebhard et al](https://arxiv.org/abs/2410.21477), 2025.]
+
+---
+
+class: middle
+
+## Flow matching posterior estimation
+
+.center[
+<video poster="figures/lec10/fm-flow.png" muted loop autoplay playsinline class="anim" style="width: 80%;">
+<source src="figures/lec10/videos/fm-flow.mp4" type="video/mp4">
+</video>
+]
+
+<br>
+
+.center[
+
+Noise $\theta\_0 \sim \mathcal{N}(0, I)$ flows along a vector field $v\_\phi(\theta\_t, t; x)$, from $t = 0$ to $t = 1$, <br>where it follows the posterior $q\_\phi(\theta \mid x)$.
+
+]
+
+---
+
+class: middle
+
+As for discrete flows, the density is exact,
+$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(\theta\_0 \mid 0, I) - \int\_0^1 \nabla \cdot v\_\phi(\theta\_t, t; x) \, dt,$$
+where $\theta\_0$ is the noise that $\theta$ flows back to at $t = 0$. The divergence $\nabla \cdot v\_\phi$, the trace of the Jacobian of $v\_\phi$, plays the role of the log-determinants.
+
+The vector field is trained by regression along straight paths $\theta\_t = (1 - t) \theta\_0 + t \theta$,
+$$\min\_\phi \mathbb{E}\_{t \sim \mathcal{U}(0, 1), \, \theta\_0 \sim \mathcal{N}(0, I), \, (\theta, x) \sim p(\theta, x)}\left[\left\Vert v\_\phi(\theta\_t, t; x) - (\theta - \theta\_0) \right\Vert^2\right],$$
+which requires no integration of the flow.
+
+.footnote[Credits: [Dax et al](https://arxiv.org/abs/2305.17161), 2023.]
 
 ---
 
