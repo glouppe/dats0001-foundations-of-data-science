@@ -321,7 +321,7 @@ class: middle
 
 Variational inference maximizes the ELBO of one observation $x$,
 $$\mathcal{L}(\phi; x) = \mathbb{E}\_{q\_\phi(\theta \mid x)}\left[\log p(x, \theta) - \log q\_\phi(\theta \mid x)\right].$$
-.bold[Amortized] VI trains one network $q\_\phi(\theta \mid x)$ for all observations, by maximizing the ELBO on average,
+.bold[Amortized] VI fits one conditional variational distribution $q\_\phi(\theta \mid x)$ for all observations, by maximizing the ELBO on average,
 $$\phi^\* = \arg\max\_\phi \mathbb{E}\_{p(x)}\left[\mathcal{L}(\phi; x)\right].$$
 
 ---
