@@ -341,7 +341,7 @@ class: middle
 
 In one dimension, each step divides the density by the slope $T\_k'$.
 
-.center.width-70[![](figures/lec10/normalizing-flow.png)]
+.center.width-100[![](figures/lec10/normalizing-flow.png)]
 
 .center[A Gaussian through two invertible functions.]
 
@@ -361,7 +361,7 @@ $$\begin{aligned}
 \end{aligned}$$
 where the constant does not depend on $\phi$.
 
-.bold[Neural posterior estimation] (NPE) minimizes this loss. The simulator draws its pairs as $\theta \sim p(\theta)$, then $x \sim p(x \mid \theta)$, so the likelihood is sampled, but never evaluated.
+.bold[Neural posterior estimation] (NPE) minimizes this loss on simulated pairs.
 
 .footnote[Credits: [Papamakarios and Murray](https://arxiv.org/abs/1605.06376), 2016.]
 

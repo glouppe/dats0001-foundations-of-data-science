@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.stats import norm  # noqa: E402
 
-from figures_lec9 import BLUE, GREY, W, tidy  # noqa: E402
+from figures_lec9 import W  # noqa: E402
 
 
 def save(fig, name):
@@ -24,10 +24,18 @@ def save(fig, name):
     print("wrote", path)
 
 
+# The style of the Exomints figures that surround it in the deck (tools/toy_walkthrough.py of the talk):
+# 1600 px wide at 100 dpi, 20 pt text, open axes, the talk's red for the flow
+TALK = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "font.size": 20,
+        "axes.spines.top": False, "axes.spines.right": False, "text.color": "#222",
+        "axes.labelcolor": "#333", "axes.edgecolor": "#333", "xtick.color": "#555", "ytick.color": "#555"}
+TALK_RED, TALK_GREY = "#d1495b", "#555555"
+
+
 def normalizing_flow():
     """u_0 ~ N(0, 1) through two invertible functions, each drawn as the change of variables of
     lecture 9: T_k in the middle, the density of its input below and the density of its output on
-    the left, divided by the derivative of T_k."""
+    the left, divided by the derivative of T_k. In the style of the talk's figures."""
     T1 = lambda u: u + .8 * np.tanh(2 * u)
     dT1 = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
     T2 = lambda u: u + .9 * np.tanh(3 * (u - 1.5))
@@ -36,44 +44,42 @@ def normalizing_flow():
     d0 = norm.pdf(u0)
     u1, d1 = T1(u0), d0 / dT1(u0)
     u2, d2 = T2(u1), d1 / dT2(u1)
-    fig = plt.figure(figsize=(W, W / 2), dpi=200)
-    outer = fig.add_gridspec(1, 2, wspace=.18, left=.06, right=.98, top=.97, bottom=.13)
-    steps = [(u0, d0, u1, d1, GREY, r"u_0", r"u_1", r"p(u_0)", r"q(u_1)", r"u_1 = T_1(u_0)"),
-             (u1, d1, u2, d2, BLUE, r"u_1", r"u_2", r"q(u_1)", r"q(u_2)", r"u_2 = T_2(u_1)")]
-    top = max(d0.max(), d1.max(), d2.max()) * 1.08
-    for k, (a_, da, b_, db, col_in, xa, xb, pa, pb, lab) in enumerate(steps):
-        grid = outer[k].subgridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
-                                    wspace=.05, hspace=.08)
-        curve = fig.add_subplot(grid[0, 1])
-        below = fig.add_subplot(grid[1, 1], sharex=curve)
-        left = fig.add_subplot(grid[0, 0], sharey=curve)
-        curve.plot(a_, b_, color=GREY, lw=1.6)
-        curve.text(a_[0] + .1 * (a_[-1] - a_[0]), b_[-1], "$%s$" % lab, color=GREY, ha="left", va="top")
-        below.fill_between(a_, da, color=col_in, alpha=.25, lw=0)
-        below.plot(a_, da, color=col_in, lw=1.6)
-        left.fill_betweenx(b_, db, color=BLUE, alpha=.25, lw=0)
-        left.plot(db, b_, color=BLUE, lw=1.6)
-        curve.set_xlim(a_[0], a_[-1])
-        curve.set_ylim(b_[0], b_[-1])
-        left.set_xlim(top, 0)
-        below.set_ylim(0, top)
-        below.set_xlabel("$%s$" % xa)
-        left.set_ylabel("$%s$" % xb)
-        below.text(a_[0] + .03 * (a_[-1] - a_[0]), .75 * top, "$%s$" % pa, color=col_in)
-        left.text(.95 * top, b_[0] + .9 * (b_[-1] - b_[0]), "$%s$" % pb, color=BLUE)
-        for ax in (curve, below, left):
-            tidy(ax)
-            ax.set_box_aspect(None)                              # the gridspec sets the layout
-        curve.tick_params(labelbottom=False, labelleft=False, length=0)
-        curve.spines["left"].set_visible(False)
-        curve.spines["bottom"].set_visible(False)
-        below.set_yticks([])
-        below.set_xticks([])
-        left.set_xticks([])
-        left.set_yticks([])
-        left.spines["left"].set_visible(False)
-        left.spines["right"].set_visible(True)
-    save(fig, "normalizing-flow.png")
+    with plt.rc_context(TALK):
+        fig = plt.figure(figsize=(16, 7.2), dpi=100, facecolor="white")
+        outer = fig.add_gridspec(1, 2, wspace=.3, left=.04, right=.98, top=.86, bottom=.1)
+        steps = [(u0, d0, u1, d1, TALK_GREY, r"u_0", r"u_1", r"p(u_0)", r"q(u_1)", r"u_1 = T_1(u_0)"),
+                 (u1, d1, u2, d2, TALK_RED, r"u_1", r"u_2", r"q(u_1)", r"q(u_2)", r"u_2 = T_2(u_1)")]
+        top = max(d0.max(), d1.max(), d2.max()) * 1.08
+        for k, (a_, da, b_, db, col_in, xa, xb, pa, pb, lab) in enumerate(steps):
+            grid = outer[k].subgridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
+                                        wspace=.05, hspace=.08)
+            curve = fig.add_subplot(grid[0, 1])
+            below = fig.add_subplot(grid[1, 1], sharex=curve)
+            left = fig.add_subplot(grid[0, 0], sharey=curve)
+            curve.plot(a_, b_, color="#222", lw=3)
+            curve.set_title("$%s$" % lab, fontsize=27, loc="left", pad=14)
+            below.fill_between(a_, da, color=col_in, alpha=.2, lw=0)
+            below.plot(a_, da, color=col_in, lw=3)
+            left.fill_betweenx(b_, db, color=TALK_RED, alpha=.2, lw=0)
+            left.plot(db, b_, color=TALK_RED, lw=3)
+            curve.set_xlim(a_[0], a_[-1])
+            curve.set_ylim(b_[0], b_[-1])
+            left.set_xlim(top, 0)
+            below.set_ylim(0, top)
+            below.set_xlabel("$%s$" % xa)
+            left.set_ylabel("$%s$" % xb)
+            below.text(a_[0] + .03 * (a_[-1] - a_[0]), .72 * top, "$%s$" % pa, color=col_in)
+            left.text(.95 * top, b_[0] + .88 * (b_[-1] - b_[0]), "$%s$" % pb, color=TALK_RED)
+            curve.axis("off")
+            for ax in (below, left):
+                ax.set_xticks([])
+                ax.set_yticks([])
+            left.spines["left"].set_visible(False)
+            left.spines["right"].set_visible(True)
+        fig.text(.5, .55, "→", fontsize=48, color="#222", ha="center", va="center")
+        fig.savefig("figures/lec10/normalizing-flow.png", dpi=100, facecolor="white")
+        plt.close(fig)
+    print("wrote figures/lec10/normalizing-flow.png")
 
 
 def box_loop():
