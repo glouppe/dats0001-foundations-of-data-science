@@ -1,7 +1,6 @@
-"""Figures of lecture 10 drawn so far: a Gaussian through two invertible functions (a normalizing
-flow), and amortized inference on the projectile of lecture 9 with a conditional normalizing flow,
-trained with the expected ELBO over simulated landing distances, at three distances against MCMC.
-Plot conventions and the projectile model are those of scripts/figures_lec9.py.
+"""Figures of lecture 10 drawn for the course: a Gaussian through two invertible functions (a
+normalizing flow), and Box's loop with the lectures placed on it. Plot conventions are those of
+scripts/figures_lec9.py; the other figures of lecture 10 come from the Exomints tutorial.
 
 Usage: uv run python scripts/figures_lec10.py
 """
@@ -15,8 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.stats import norm  # noqa: E402
 
-from figures_lec9 import (A_MAX, BLUE, LIGHT, SIGMA, V_MAX, W, adam, landing,  # noqa: E402
-                          log_joint_zeta, mcmc_projectile, projectile_axes, tidy, to_theta)
+from figures_lec9 import BLUE, W, tidy  # noqa: E402
 
 
 def save(fig, name):
@@ -48,73 +46,6 @@ def normalizing_flow():
         tidy(ax)
     fig.tight_layout()
     save(fig, "normalizing-flow.png")
-
-
-def amortized_flow(xs=(2., 4., 6.)):
-    """Amortized VI with a conditional normalizing flow q(zeta | x): eight affine coupling layers
-    whose scale and shift are small networks of (the other coordinate, x). Trained with the
-    ELBO averaged over landing distances drawn from the prior predictive, then evaluated at three
-    distances against MCMC."""
-    import jax
-    import jax.numpy as jnp
-
-    K, HIDDEN = 8, 64
-    keys = jax.random.split(jax.random.PRNGKey(0), K)
-
-    def init_layer(key):
-        k1, k2, k3 = jax.random.split(key, 3)
-        return {"W1": jax.random.normal(k1, (2, HIDDEN)) * .3, "b1": jnp.zeros(HIDDEN),
-                "W2": jax.random.normal(k2, (HIDDEN, HIDDEN)) * .1, "b2": jnp.zeros(HIDDEN),
-                "W3": jax.random.normal(k3, (HIDDEN, 2)) * .01, "b3": jnp.zeros(2)}
-
-    params = [init_layer(k) for k in keys]
-
-    def net(p, a, x):
-        h = jnp.tanh(jnp.stack([a, (x - 4.) / 2.], -1) @ p["W1"] + p["b1"])
-        h = jnp.tanh(h @ p["W2"] + p["b2"])
-        out = h @ p["W3"] + p["b3"]
-        return 2. * jnp.tanh(out[..., 0] / 2.), out[..., 1]
-
-    def flow(params, z0, x):
-        """z0 -> zeta, and log |det J| of the whole map."""
-        z, log_det = z0, 0.
-        for k, p in enumerate(params):
-            i, j = (0, 1) if k % 2 == 0 else (1, 0)
-            log_scale, shift = net(p, z[..., i], x)
-            zj = z[..., j] * jnp.exp(log_scale) + shift
-            z = z.at[..., j].set(zj)
-            log_det = log_det + log_scale
-        return z, log_det
-
-    def elbo(params, key):
-        k1, k2, k3 = jax.random.split(key, 3)
-        theta = jax.random.uniform(k1, (256, 2)) * jnp.array([V_MAX, A_MAX])
-        x = landing(theta[:, 0], theta[:, 1], jnp) + SIGMA * jax.random.normal(k2, (256,))
-        z0 = jax.random.normal(k3, (256, 2))
-        zeta, log_det = flow(params, z0, x)
-        log_q = jnp.sum(-.5 * z0 ** 2, -1) - np.log(2 * np.pi) - log_det
-        return jnp.mean(log_joint_zeta(zeta, x, jnp) - log_q)
-
-    grad = jax.jit(jax.grad(elbo))
-    params = adam(grad, params, 20000, lr=1e-3)
-    final = float(np.mean([elbo(params, k) for k in jax.random.split(jax.random.PRNGKey(9), 20)]))
-    print("  amortized flow: ELBO %.3f" % final)
-
-    fig, axes = plt.subplots(1, len(xs), figsize=(W, W / 3 + .5), dpi=200, sharey=True)
-    for ax, x in zip(axes, xs):
-        post = mcmc_projectile(x, steps=4000)
-        z0 = np.random.default_rng(0).standard_normal((2000, 2))
-        zeta, _ = flow(params, jnp.asarray(z0), jnp.full(2000, x))
-        q = to_theta(np.asarray(zeta))
-        ax.scatter(*post[np.random.default_rng(0).choice(len(post), 3000, replace=False)].T, s=2,
-                   color=LIGHT, lw=0)
-        ax.scatter(*q.T, s=2, color=BLUE, lw=0, alpha=.4)
-        projectile_axes(ax)
-        ax.set_title(r"$x = %g$ m" % x)
-    for ax in axes[1:]:
-        ax.set_ylabel("")
-    fig.tight_layout()
-    save(fig, "amortized-flow.png")
 
 
 def box_loop():
@@ -156,5 +87,4 @@ def box_loop():
 
 if __name__ == "__main__":
     normalizing_flow()
-    amortized_flow()
     box_loop()

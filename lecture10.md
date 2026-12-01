@@ -343,16 +343,6 @@ $$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_0 \mid 0, I) - \sum\_{k=1}^K
 
 class: middle
 
-.italic[Example.] One conditional flow $q\_\phi(v, \alpha \mid x)$ for the projectile, trained with the expected ELBO over landing distances $x \sim p(x)$ simulated from the model.
-
-.center.width-70[![](figures/lec10/amortized-flow.png)]
-
-.center[The flow (blue) against MCMC (grey), for three landing distances. <br>Each posterior costs one pass through the flow, and follows the curved ridge.]
-
----
-
-class: middle
-
 ## The forward KL divergence
 
 The ELBO needs $\log p(x, \theta) = \log p(x \mid \theta) + \log p(\theta)$, which a simulator does not give.
