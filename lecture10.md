@@ -475,21 +475,6 @@ class: middle
 
 class: middle
 
-## Simulation-based inference
-
-Each method learns one of the terms of Bayes' rule from simulated pairs $(\theta, x)$.
-
-- .bold[NPE] learns the posterior $p(\theta \mid x)$, sampled directly.
-- .bold[NRE] learns the ratio $p(x \mid \theta) / p(x)$, sampled by MCMC.
-- .bold[NLE], neural likelihood estimation, learns the likelihood $p(x \mid \theta)$, sampled by MCMC.
-- .bold[NSE], neural score estimation, learns the score $\nabla\_\theta \log p(\theta \mid x)$ of the posterior, sampled as in diffusion models.
-
-.footnote[Credits: [Cranmer, Brehmer and Louppe](https://arxiv.org/abs/1911.01429), 2020.]
-
----
-
-class: middle
-
 ## Calibration
 
 A posterior is .bold[calibrated] if its credible regions of level $\alpha$ contain the parameters of simulated experiments with probability $\alpha$. The exact posterior is calibrated.
