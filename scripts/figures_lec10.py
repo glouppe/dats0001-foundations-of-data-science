@@ -31,11 +31,12 @@ TALK = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "font.si
 TALK_RED, TALK_GREY = "#d1495b", "#555555"
 
 
-def normalizing_flow():
+def normalizing_flow(backward=False):
     """A flow in one dimension, from theta to a Gaussian u_2, in two invertible steps T_1 and T_2,
     each drawn as the change of variables of lecture 9: T_k in the middle, the density of its input
     below and the density of its output on the left, divided by the derivative of T_k. The steps are
     the inverses of the two functions f_1, f_2 below, which push a Gaussian to a two-mode density.
+    With backward=True, the mirror: sampling, from the Gaussian u_2 back to theta through the inverses.
     In the style of the talk's figures."""
     f1 = lambda u: u + .8 * np.tanh(2 * u)
     df1 = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
@@ -51,6 +52,11 @@ def normalizing_flow():
         steps = [(th, dth, u1, d1, TALK_RED, TALK_RED, r"\theta", r"u_1", r"q(\theta)", r"q(u_1)",
                   r"u_1 = T_1(\theta)"),
                  (u1, d1, u2, d2, TALK_RED, TALK_GREY, r"u_1", r"u_2", r"q(u_1)", r"p(u_2)", r"u_2 = T_2(u_1)")]
+        if backward:
+            steps = [(u2, d2, u1, d1, TALK_GREY, TALK_RED, r"u_2", r"u_1", r"p(u_2)", r"q(u_1)",
+                      r"u_1 = T_2^{-1}(u_2)"),
+                     (u1, d1, th, dth, TALK_RED, TALK_RED, r"u_1", r"\theta", r"q(u_1)", r"q(\theta)",
+                      r"\theta = T_1^{-1}(u_1)")]
         top = max(dth.max(), d1.max(), d2.max()) * 1.08
         for k, (a_, da, b_, db, col_in, col_out, xa, xb, pa, pb, lab) in enumerate(steps):
             grid = outer[k].subgridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
@@ -79,10 +85,12 @@ def normalizing_flow():
             left.spines["left"].set_visible(False)
             left.spines["right"].set_visible(True)
         fig.text(.5, .55, "→", fontsize=48, color="#222", ha="center", va="center")
-        fig.savefig("figures/lec10/normalizing-flow.png", dpi=100, facecolor="white")
+        name = "figures/lec10/normalizing-flow%s.png" % ("-backward" if backward else "")
+        fig.savefig(name, dpi=100, facecolor="white")
         plt.close(fig)
-    print("wrote figures/lec10/normalizing-flow.png")
+    print("wrote", name)
 
 
 if __name__ == "__main__":
     normalizing_flow()
+    normalizing_flow(backward=True)

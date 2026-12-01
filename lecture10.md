@@ -334,6 +334,15 @@ class: middle
 
 ---
 
+count: false
+class: middle
+
+.center.width-100[![](figures/lec10/normalizing-flow-backward.png)]
+
+.center[Sampling runs the flow backwards, from the Gaussian to $\theta$.]
+
+---
+
 class: middle
 
 ## Neural posterior estimation
