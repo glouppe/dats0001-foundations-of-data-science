@@ -196,12 +196,6 @@ class: middle
 
 class: middle
 
-# A minimal exoplanet simulator
-
----
-
-class: middle
-
 ## Simulators
 
 The model is a .bold[simulator], a program that draws $\theta \sim p(\theta)$, $z \sim p(z \mid \theta)$ and $x \sim p(x \mid z)$. It generates data, but it does not evaluate their density.
@@ -306,12 +300,6 @@ class: black-slide
 
 Algorithms for $p(\theta \mid x)$. Classical methods in blue, simulation-based inference in pink.
 ]
-
----
-
-class: middle
-
-# Neural posterior estimation
 
 ---
 
@@ -443,7 +431,54 @@ class: middle
 
 class: middle
 
-# Neural ratio estimation
+## Beyond normalizing flows
+
+A continuous flow replaces the chain of invertible functions by a vector field, given by an unconstrained network. It is more flexible, and scales better to many parameters.
+
+.grid[
+.kol-1-2[.center.width-100[![](figures/lec10/gebhard-dnf.png)]]
+.kol-1-2[.center.width-100[![](figures/lec10/gebhard-cnf.png)]]
+]
+.grid[
+.kol-1-2[.center[Discrete flow (NPE)]]
+.kol-1-2[.center[Continuous flow (FMPE)]]
+]
+
+.footnote[Credits: [Gebhard et al](https://arxiv.org/abs/2410.21477), 2025.]
+
+---
+
+class: middle
+
+## Flow matching posterior estimation
+
+.center[
+<video poster="figures/lec10/fm-flow.png" muted loop autoplay playsinline class="anim" style="width: 80%;">
+<source src="figures/lec10/videos/fm-flow.mp4" type="video/mp4">
+</video>
+]
+
+<br>
+
+.center[
+
+Noise $\theta\_0 \sim \mathcal{N}(0, I)$ flows along a vector field $v\_\phi(\theta\_t, t; x)$, from $t = 0$ to $t = 1$, <br>where it follows the posterior $q\_\phi(\theta \mid x)$.
+
+]
+
+---
+
+class: middle
+
+As for discrete flows, the density is exact,
+$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(\theta\_0 \mid 0, I) - \int\_0^1 \nabla \cdot v\_\phi(\theta\_t, t; x) \, dt,$$
+where $\theta\_0$ is the noise that $\theta$ flows back to at $t = 0$. The divergence $\nabla \cdot v\_\phi$, the trace of the Jacobian of $v\_\phi$, plays the role of the log-determinants.
+
+The vector field is trained by regression along straight paths $\theta\_t = (1 - t) \theta\_0 + t \theta$,
+$$\min\_\phi \mathbb{E}\_{t \sim \mathcal{U}(0, 1), \, \theta\_0 \sim \mathcal{N}(0, I), \, (\theta, x) \sim p(\theta, x)}\left[\left\Vert v\_\phi(\theta\_t, t; x) - (\theta - \theta\_0) \right\Vert^2\right],$$
+which requires no integration of the flow.
+
+.footnote[Credits: [Dax et al](https://arxiv.org/abs/2305.17161), 2023.]
 
 ---
 
@@ -503,12 +538,6 @@ Each method learns one of the terms of Bayes' rule from simulated pairs $(\theta
 
 class: middle
 
-# Checking the posterior
-
----
-
-class: middle
-
 ## Calibration
 
 A posterior is .bold[calibrated] if its credible regions of level $\alpha$ contain the parameters of simulated experiments with probability $\alpha$. The exact posterior is calibrated.
@@ -519,7 +548,7 @@ A posterior is .bold[calibrated] if its credible regions of level $\alpha$ conta
 </video>
 ]
 
-Each NPE posterior costs one pass, so the check on 1000 simulated spectra takes a minute.
+Each NPE posterior costs one pass through the network, which makes this check affordable.
 
 ---
 
@@ -576,65 +605,6 @@ class: middle
 
 class: middle
 
-## Beyond normalizing flows
-
-A continuous flow replaces the chain of invertible functions by a vector field, given by an unconstrained network. It is more flexible, and scales better to many parameters.
-
-.grid[
-.kol-1-2[.center.width-100[![](figures/lec10/gebhard-dnf.png)]]
-.kol-1-2[.center.width-100[![](figures/lec10/gebhard-cnf.png)]]
-]
-.grid[
-.kol-1-2[.center[Discrete flow (NPE)]]
-.kol-1-2[.center[Continuous flow (FMPE)]]
-]
-
-.footnote[Credits: [Gebhard et al](https://arxiv.org/abs/2410.21477), 2025.]
-
----
-
-class: middle
-
-## Flow matching posterior estimation
-
-.center[
-<video poster="figures/lec10/fm-flow.png" muted loop autoplay playsinline class="anim" style="width: 80%;">
-<source src="figures/lec10/videos/fm-flow.mp4" type="video/mp4">
-</video>
-]
-
-<br>
-
-.center[
-
-Noise $\theta\_0 \sim \mathcal{N}(0, I)$ flows along a vector field $v\_\phi(\theta\_t, t; x)$, from $t = 0$ to $t = 1$, <br>where it follows the posterior $q\_\phi(\theta \mid x)$.
-
-]
-
----
-
-class: middle
-
-As for discrete flows, the density is exact,
-$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(\theta\_0 \mid 0, I) - \int\_0^1 \nabla \cdot v\_\phi(\theta\_t, t; x) \, dt,$$
-where $\theta\_0$ is the noise that $\theta$ flows back to at $t = 0$. The divergence $\nabla \cdot v\_\phi$, the trace of the Jacobian of $v\_\phi$, plays the role of the log-determinants.
-
-The vector field is trained by regression along straight paths $\theta\_t = (1 - t) \theta\_0 + t \theta$,
-$$\min\_\phi \mathbb{E}\_{t \sim \mathcal{U}(0, 1), \, \theta\_0 \sim \mathcal{N}(0, I), \, (\theta, x) \sim p(\theta, x)}\left[\left\Vert v\_\phi(\theta\_t, t; x) - (\theta - \theta\_0) \right\Vert^2\right],$$
-which requires no integration of the flow.
-
-.footnote[Credits: [Dax et al](https://arxiv.org/abs/2305.17161), 2023.]
-
----
-
-class: middle
-
-# Applications
-
----
-
-class: middle
-
 .avatars[![](figures/lec10/faces/malavika.jpg)![](figures/lec10/faces/frozet.jpg)![](figures/lec10/faces/absil.jpg)![](figures/lec10/faces/molliere.jpg)![](figures/lec10/faces/nasedkin.jpg)![](figures/lec10/faces/gilles.jpg)]
 
 <br>
@@ -682,12 +652,6 @@ class: middle
 ]
 
 .footnote[Credits: [Gebhard et al](https://arxiv.org/abs/2410.21477), 2025. Simulated benchmark of Vasist et al.]
-
----
-
-class: middle
-
-# Importance sampling and model comparison
 
 ---
 
@@ -762,11 +726,15 @@ With a likelihood, importance sampling corrects the network and gives the eviden
 
 class: middle
 
+.avatars[![](figures/lec1/george-box.jpg)]
+
 ## Box's loop
 
-.center.width-100[![](figures/lec10/box-loop.png)]
+.center.width-100[![](figures/lec1/loop.png)]
 
-.center[The lectures of the course, placed on Box's loop.]
+.center[Scientific inquiry as an iterative process: build, compute, critique, repeat.]
+
+.footnote[Credits: [Blei](https://www.cs.columbia.edu/~blei/papers/Blei2014.pdf), 2014.]
 
 ---
 

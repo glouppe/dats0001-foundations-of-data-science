@@ -1,6 +1,6 @@
-"""Figures of lecture 10 drawn for the course: a Gaussian through two invertible functions (a
-normalizing flow), and Box's loop with the lectures placed on it. Plot conventions are those of
-scripts/figures_lec9.py; the other figures of lecture 10 come from the Exomints tutorial.
+"""The figure of lecture 10 drawn for the course: a density mapped to a Gaussian by two invertible
+functions (a normalizing flow), in the style of the Exomints tutorial, where the other figures of
+lecture 10 come from.
 
 Usage: uv run python scripts/figures_lec10.py
 """
@@ -14,7 +14,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.stats import norm  # noqa: E402
 
-from figures_lec9 import W  # noqa: E402
 
 
 def save(fig, name):
@@ -85,43 +84,5 @@ def normalizing_flow():
     print("wrote figures/lec10/normalizing-flow.png")
 
 
-def box_loop():
-    """Box's loop of lecture 1 (build, compute, critique, repeat), with the lectures of the course placed on it: the data (2, 3), building
-    models (4, 5, and the simulators of 10), computing posteriors (6, 8, 9, 10), criticizing them (7, and
-    the checks of 6 and 10), and the revision of the model."""
-    from matplotlib.patches import FancyBboxPatch
-    fig, ax = plt.subplots(figsize=(W * 100 / 70, W * 100 / 70 * .425), dpi=200)
-    ax.set_xlim(0, 100)
-    ax.set_ylim(2.5, 45)
-    ax.set_axis_off()
-    FILL, EDGE = "#e3ecee", "#b8c6ca"
-    boxes = {
-        "data": (37, 34, 26, 10, "Data", ["L2 Data and exploration", "L3 Visualization"]),
-        "build": (1, 13, 30, 15, "Build", ["L4 Latent variable models", "L5 State-space models",
-                                           "L10 Simulators"]),
-        "compute": (35, 13, 30, 15, "Compute", ["L6 Markov chain Monte Carlo", "L8 Expectation-Maximization",
-                                                "L9 Variational inference", "L10 Simulation-based inference"]),
-        "critique": (69, 13, 30, 15, "Critique", ["L6 Calibration", "L7 Model criticism and comparison",
-                                                  "L10 Calibration and checks"]),
-    }
-    for x, y, w, h, title, lines in boxes.values():
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=FILL, ec=EDGE))
-        ax.text(x + w / 2, y + h - 2.2, title, ha="center", va="top", fontsize=12, fontweight="bold")
-        for k, line in enumerate(lines):
-            ax.text(x + w / 2, y + h - 6.2 - 2.3 * k, line, ha="center", va="center", fontsize=9)
-    arrow = dict(arrowstyle="-|>", color="#777", lw=1.4, mutation_scale=12, shrinkA=0, shrinkB=0)
-    ax.annotate("", (35, 20.5), (31, 20.5), arrowprops=arrow)
-    ax.annotate("", (69, 20.5), (65, 20.5), arrowprops=arrow)
-    ax.annotate("", (50, 28), (50, 34), arrowprops=arrow)
-    ax.annotate("", (84, 28), (84, 39), arrowprops=dict(arrow, connectionstyle="angle,angleA=0,angleB=90,rad=0"))
-    ax.plot([63, 84], [39, 39], color="#777", lw=1.4)
-    ax.plot([84, 84, 16], [13, 6, 6], color="#777", lw=1.4)
-    ax.annotate("", (16, 13), (16, 6), arrowprops=arrow)
-    ax.text(50, 4.8, "Revise the model", ha="center", va="top", fontsize=10, color="#777")
-    fig.tight_layout(pad=.2)
-    save(fig, "box-loop.png")
-
-
 if __name__ == "__main__":
     normalizing_flow()
-    box_loop()
