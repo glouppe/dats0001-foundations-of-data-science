@@ -361,20 +361,7 @@ $$\begin{aligned}
 \end{aligned}$$
 where the constant does not depend on $\phi$.
 
-The last expectation runs over pairs $(\theta, x) \sim p(\theta, x)$, which the simulator draws as $\theta \sim p(\theta)$, then $x \sim p(x \mid \theta)$.
-
----
-
-class: middle
-
-## Neural posterior estimation
-
-.bold[Neural posterior estimation] (NPE) trains a normalizing flow $q\_\phi(\theta \mid x)$ by minimizing
-$$\phi^\* = \arg\min\_\phi \mathbb{E}\_{p(\theta, x)}\left[-\log q\_\phi(\theta \mid x)\right].$$
-
-The parameters come from the prior and the observations from the simulator, so the likelihood is sampled but never evaluated.
-
-The loss is the expected forward divergence, up to a constant. Its minimum, over a family rich enough, is the posterior itself, $q\_{\phi^\*}(\theta \mid x) = p(\theta \mid x)$ for every $x$.
+.bold[Neural posterior estimation] (NPE) minimizes this loss. The simulator draws its pairs as $\theta \sim p(\theta)$, then $x \sim p(x \mid \theta)$, so the likelihood is sampled, but never evaluated.
 
 .footnote[Credits: [Papamakarios and Murray](https://arxiv.org/abs/1605.06376), 2016.]
 
