@@ -511,7 +511,7 @@ class: middle
 
 ## Calibration
 
-We showed that the exact posterior is .bold[calibrated]. Its credible regions of level $\alpha$ contain the parameters of simulated experiments with probability $\alpha$.
+A posterior is .bold[calibrated] if its credible regions of level $\alpha$ contain the parameters of simulated experiments with probability $\alpha$. The exact posterior is calibrated.
 
 .center[
 <video poster="figures/lec10/toy-coverage.png" muted loop autoplay playsinline class="anim">
@@ -729,7 +729,7 @@ class: middle
 
 .center.width-45[![](figures/lec10/mc-bayes.png)]
 
-We showed that the .bold[Bayes factor] $B = p(x \mid \text{cloudy}) / p(x \mid \text{clear})$ compares two models by their evidence. It has two simulation-based estimates.
+The .bold[Bayes factor] $B = p(x \mid \text{cloudy}) / p(x \mid \text{clear})$ compares two models by their evidence. It has two simulation-based estimates.
 
 <div class="evidence-rows">
 <div><span>Importance sampling</span>$$p(x \mid M) = \mathbb{E}_{q_\phi(\theta \mid x)}\left[w\right] \approx \frac{1}{n} \sum_i \frac{p(x \mid \theta_i, M) \, p(\theta_i \mid M)}{q_\phi(\theta_i \mid x)}$$</div>
