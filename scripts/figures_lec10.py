@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.stats import norm  # noqa: E402
 
-from figures_lec9 import BLUE, W, tidy  # noqa: E402
+from figures_lec9 import BLUE, GREY, W, tidy  # noqa: E402
 
 
 def save(fig, name):
@@ -25,26 +25,54 @@ def save(fig, name):
 
 
 def normalizing_flow():
-    """u_0 ~ N(0, 1) through two invertible functions: the density after each one, by the change
-    of variables, divided by the derivative of each function along the way."""
-    f1 = lambda u: u + .8 * np.tanh(2 * u)
-    df1 = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
-    f2 = lambda u: u + .9 * np.tanh(3 * (u - 1.5))
-    df2 = lambda u: 1 + 2.7 / np.cosh(3 * (u - 1.5)) ** 2
-    z0 = np.linspace(-3.5, 3.5, 2000)
-    d0 = norm.pdf(z0)
-    z1, d1 = f1(z0), d0 / df1(z0)
-    z2, d2 = f2(z1), d1 / df2(z1)
-    fig, axes = plt.subplots(1, 3, figsize=(W, W / 3 + .3), dpi=200, sharey=True)
-    for ax, (z, d), title in zip(axes, [(z0, d0), (z1, d1), (z2, d2)],
-                                 [r"$p(u_0)$", r"$q(u_1)$, $u_1 = g_1(u_0)$", r"$q(u_2)$, $u_2 = g_2(u_1)$"]):
-        ax.fill_between(z, d, color=BLUE, alpha=.25, lw=0)
-        ax.plot(z, d, color=BLUE, lw=1.6)
-        ax.set_title(title)
-        ax.set_xticks([])
-        ax.set_yticks([])
-        tidy(ax)
-    fig.tight_layout()
+    """u_0 ~ N(0, 1) through two invertible functions, each drawn as the change of variables of
+    lecture 9: T_k in the middle, the density of its input below and the density of its output on
+    the left, divided by the derivative of T_k."""
+    T1 = lambda u: u + .8 * np.tanh(2 * u)
+    dT1 = lambda u: 1 + 1.6 / np.cosh(2 * u) ** 2
+    T2 = lambda u: u + .9 * np.tanh(3 * (u - 1.5))
+    dT2 = lambda u: 1 + 2.7 / np.cosh(3 * (u - 1.5)) ** 2
+    u0 = np.linspace(-3.2, 3.2, 2000)
+    d0 = norm.pdf(u0)
+    u1, d1 = T1(u0), d0 / dT1(u0)
+    u2, d2 = T2(u1), d1 / dT2(u1)
+    fig = plt.figure(figsize=(W, W / 2), dpi=200)
+    outer = fig.add_gridspec(1, 2, wspace=.18, left=.06, right=.98, top=.97, bottom=.13)
+    steps = [(u0, d0, u1, d1, GREY, r"u_0", r"u_1", r"p(u_0)", r"q(u_1)", r"u_1 = T_1(u_0)"),
+             (u1, d1, u2, d2, BLUE, r"u_1", r"u_2", r"q(u_1)", r"q(u_2)", r"u_2 = T_2(u_1)")]
+    top = max(d0.max(), d1.max(), d2.max()) * 1.08
+    for k, (a_, da, b_, db, col_in, xa, xb, pa, pb, lab) in enumerate(steps):
+        grid = outer[k].subgridspec(2, 2, width_ratios=[1, 2.2], height_ratios=[2.2, 1],
+                                    wspace=.05, hspace=.08)
+        curve = fig.add_subplot(grid[0, 1])
+        below = fig.add_subplot(grid[1, 1], sharex=curve)
+        left = fig.add_subplot(grid[0, 0], sharey=curve)
+        curve.plot(a_, b_, color=GREY, lw=1.6)
+        curve.text(a_[0] + .1 * (a_[-1] - a_[0]), b_[-1], "$%s$" % lab, color=GREY, ha="left", va="top")
+        below.fill_between(a_, da, color=col_in, alpha=.25, lw=0)
+        below.plot(a_, da, color=col_in, lw=1.6)
+        left.fill_betweenx(b_, db, color=BLUE, alpha=.25, lw=0)
+        left.plot(db, b_, color=BLUE, lw=1.6)
+        curve.set_xlim(a_[0], a_[-1])
+        curve.set_ylim(b_[0], b_[-1])
+        left.set_xlim(top, 0)
+        below.set_ylim(0, top)
+        below.set_xlabel("$%s$" % xa)
+        left.set_ylabel("$%s$" % xb)
+        below.text(a_[0] + .03 * (a_[-1] - a_[0]), .75 * top, "$%s$" % pa, color=col_in)
+        left.text(.95 * top, b_[0] + .9 * (b_[-1] - b_[0]), "$%s$" % pb, color=BLUE)
+        for ax in (curve, below, left):
+            tidy(ax)
+            ax.set_box_aspect(None)                              # the gridspec sets the layout
+        curve.tick_params(labelbottom=False, labelleft=False, length=0)
+        curve.spines["left"].set_visible(False)
+        curve.spines["bottom"].set_visible(False)
+        below.set_yticks([])
+        below.set_xticks([])
+        left.set_xticks([])
+        left.set_yticks([])
+        left.spines["left"].set_visible(False)
+        left.spines["right"].set_visible(True)
     save(fig, "normalizing-flow.png")
 
 
