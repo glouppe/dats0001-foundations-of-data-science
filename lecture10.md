@@ -673,7 +673,7 @@ class: middle
 
 ## Model comparison
 
-We compare two simulators, with and without a cloud deck. Both fit the data by eye.
+Two simulators, with and without a cloud deck, both fit the data by eye.
 
 .center.width-100[![](figures/lec10/mc-ppc.png)]
 
