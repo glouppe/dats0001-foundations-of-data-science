@@ -349,11 +349,11 @@ In one dimension, each step divides the density by the slope $T\_k'$.
 
 class: middle
 
-## The forward KL divergence
+## Neural posterior estimation
 
 The ELBO needs $\log p(x, \theta) = \log p(x \mid \theta) + \log p(\theta)$, which a simulator does not give.
 
-Taking the KL divergence the other way, averaged over observations,
+Taking the forward KL divergence instead, averaged over observations,
 $$\begin{aligned}
 \mathbb{E}\_{p(x)}\left[\text{KL}(p(\theta \mid x) \Vert q\_\phi(\theta \mid x))\right] &= \mathbb{E}\_{p(x)}\left[\mathbb{E}\_{p(\theta \mid x)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right]\right] \\\\
 &= \mathbb{E}\_{p(x, \theta)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right] \\\\
