@@ -337,6 +337,10 @@ By the change of variables, its density is exact,
 $$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_K \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
 with $u\_0 = \theta$ and $u\_k = T\_k(u\_{k-1})$. Samples $\theta = T\_1^{-1} \circ \cdots \circ T\_K^{-1}(u\_K)$ run the flow backwards.
 
+The weights $\phi$ of the networks $T\_k$ set the capacity of the flow. With enough capacity, normalizing flows are universal density estimators, able to approximate any density of $\theta$.
+
+.footnote[Credits: [Papamakarios et al](https://arxiv.org/abs/1912.02762), 2021.]
+
 ---
 
 class: middle
