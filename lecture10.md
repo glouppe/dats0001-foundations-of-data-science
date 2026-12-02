@@ -337,7 +337,11 @@ By the change of variables, its density is exact,
 $$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_K \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
 with $u\_0 = \theta$ and $u\_k = T\_k(u\_{k-1})$. Samples $\theta = T\_1^{-1} \circ \cdots \circ T\_K^{-1}(u\_K)$ run the flow backwards.
 
+.success[
+
 The weights $\phi$ of the networks $T\_k$ set the capacity of the flow. With enough capacity, normalizing flows are universal density estimators, able to approximate any density of $\theta$.
+
+]
 
 .footnote[Credits: [Papamakarios et al](https://arxiv.org/abs/1912.02762), 2021.]
 
@@ -364,13 +368,19 @@ class: middle
 
 ## Neural posterior estimation
 
-To avoid $p(x \mid \theta)$, we take the forward KL divergence instead, averaged over observations,
+We take the forward KL divergence instead, averaged over observations,
 $$\begin{aligned}
 \mathbb{E}\_{p(x)}\left[\text{KL}(p(\theta \mid x) \Vert q\_\phi(\theta \mid x))\right] &= \mathbb{E}\_{p(x)}\left[\mathbb{E}\_{p(\theta \mid x)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right]\right] \\\\
 &= \mathbb{E}\_{p(x, \theta)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right] \\\\
 &= -\mathbb{E}\_{p(x, \theta)}\left[\log q\_\phi(\theta \mid x)\right] + \text{const},
 \end{aligned}$$
 where the constant does not depend on $\phi$. .bold[Neural posterior estimation] (NPE) minimizes this loss on simulated pairs.
+
+.success[
+
+NPE sidesteps the evaluation of $p(x \mid \theta)$, since the loss is an expectation over pairs $(\theta, x) \sim p(\theta, x)$, which the simulator draws.
+
+]
 
 .footnote[Credits: [Papamakarios and Murray](https://arxiv.org/abs/1605.06376), 2016.]
 
