@@ -753,6 +753,22 @@ class: middle
 
 ---
 
+class: middle
+
+.avatars[![](figures/lec1/george-box.jpg)]
+
+## Closing remarks
+
+- A model states assumptions about how the data were generated. Build it from domain knowledge, and check it before seeing the data.
+- The posterior $p(\theta \mid x)$ holds what the data say about the unknowns, uncertainty included.
+- MCMC, variational and simulation-based inference approximate it, and EM finds a point estimate. Check the computation, by calibration.
+- Check the model against the data, by posterior predictive checks, and compare it with alternatives.
+- Revise, and repeat.
+
+.quote[All models are wrong, but some are useful. .author[George Box]]
+
+---
+
 class: end-slide, center
 count: false
 
