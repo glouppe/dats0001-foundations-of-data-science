@@ -421,7 +421,7 @@ class: middle
 
 We simulate $N$ pairs $(\theta\_i, x\_i) \sim p(\theta, x)$ and minimize the empirical loss
 $$\frac{1}{N} \sum\_{i=1}^{N} -\log q\_\phi(\theta\_i \mid x\_i)$$
-by stochastic gradient descent. The simulations run once, in parallel, and the noise is drawn anew at each epoch.
+by stochastic gradient descent.
 
 .center[
 <video poster="figures/lec10/toy-training.png" muted loop autoplay playsinline class="anim">
