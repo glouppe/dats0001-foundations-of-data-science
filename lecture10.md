@@ -698,7 +698,7 @@ class: middle
 
 ## Model comparison
 
-Two simulators, with and without a cloud deck, both fit the data by eye.
+Two simulators, $\mathcal{M}\_1$ with a cloud deck and $\mathcal{M}\_2$ without, both fit the data by eye.
 
 .center.width-100[![](figures/lec10/mc-ppc.png)]
 
@@ -708,11 +708,11 @@ class: middle
 
 .center.width-45[![](figures/lec10/mc-bayes.png)]
 
-The .bold[Bayes factor] $B = p(x \mid \text{cloudy}) / p(x \mid \text{clear})$ compares two models by their evidence. It has two simulation-based estimates.
+The .bold[Bayes factor] $B = p(x \mid \mathcal{M}\_1) / p(x \mid \mathcal{M}\_2)$ compares two models by their evidence. It has two simulation-based estimates.
 
 <div class="evidence-rows">
-<div><span>Importance sampling</span>$$p(x \mid M) = \mathbb{E}_{q_\phi(\theta \mid x)}\left[w\right] \approx \frac{1}{n} \sum_i \frac{p(x \mid \theta_i, M) \, p(\theta_i \mid M)}{q_\phi(\theta_i \mid x)}$$</div>
-<div><span>Classifier</span>$$\log B \approx \log \frac{d(x)}{1 - d(x)}, \quad d(x) \approx p(\text{cloudy} \mid x)$$</div>
+<div><span>Importance sampling</span>$$p(x \mid \mathcal{M}) = \mathbb{E}_{q_\phi(\theta \mid x)}\left[w\right] \approx \frac{1}{n} \sum_i \frac{p(x \mid \theta_i, \mathcal{M}) \, p(\theta_i \mid \mathcal{M})}{q_\phi(\theta_i \mid x)}$$</div>
+<div><span>Classifier</span>$$\log B \approx \log \frac{d(x)}{1 - d(x)}, \quad d(x) \approx p(\mathcal{M}_1 \mid x)$$</div>
 </div>
 
 .footnote[Classifier: [Radev et al](https://arxiv.org/abs/2004.10629), 2020. Error bars: one standard deviation over 6 runs.]
