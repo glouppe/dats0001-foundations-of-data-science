@@ -316,9 +316,22 @@ $$\phi^\* = \arg\max\_\phi \mathbb{E}\_{p(x)}\left[\mathcal{L}(\phi; x)\right].$
 
 class: middle
 
+For simulators, amortized VI has two issues.
+
+1. A Gaussian $q\_\phi(\theta \mid x)$ is too simple for most posteriors, such as the curved ridge of the projectile.
+2. The ELBO evaluates $\log p(x, \theta) = \log p(x \mid \theta) + \log p(\theta)$, but a simulator only samples from $p(x \mid \theta)$.
+
+.center.width-40[![](figures/lec9/projectile-full-rank.png)]
+
+.center[A full-rank Gaussian against MCMC, for the projectile.]
+
+---
+
+class: middle
+
 ## Normalizing flows
 
-A Gaussian is too simple for most posteriors. A .bold[normalizing flow] maps $\theta$ to a Gaussian variable $u\_K$ through $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
+A .bold[normalizing flow] maps $\theta$ to a Gaussian variable $u\_K$ through $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
 $$u\_K = T\_K \circ \cdots \circ T\_1(\theta), \qquad u\_K \sim \mathcal{N}(0, I).$$
 By the change of variables, its density is exact,
 $$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_K \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
@@ -347,9 +360,7 @@ class: middle
 
 ## Neural posterior estimation
 
-The ELBO needs $\log p(x, \theta) = \log p(x \mid \theta) + \log p(\theta)$, which a simulator does not give.
-
-Taking the forward KL divergence instead, averaged over observations,
+To avoid $p(x \mid \theta)$, we take the forward KL divergence instead, averaged over observations,
 $$\begin{aligned}
 \mathbb{E}\_{p(x)}\left[\text{KL}(p(\theta \mid x) \Vert q\_\phi(\theta \mid x))\right] &= \mathbb{E}\_{p(x)}\left[\mathbb{E}\_{p(\theta \mid x)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right]\right] \\\\
 &= \mathbb{E}\_{p(x, \theta)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right] \\\\
