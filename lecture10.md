@@ -469,7 +469,7 @@ class: middle
 
 .center.width-65[![](figures/lec10/toy-nre-corner.png)]
 
-.center[NRE, sampled with emcee, against NPE and MCMC.]
+.center[NRE, sampled with emcee, against NPE and MCMC. <br>NRE is centred on the same values, but wider.]
 
 ---
 
