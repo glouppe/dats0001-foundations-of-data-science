@@ -374,7 +374,7 @@ $$\begin{aligned}
 &= \mathbb{E}\_{p(x, \theta)}\left[\log p(\theta \mid x) - \log q\_\phi(\theta \mid x)\right] \\\\
 &= -\mathbb{E}\_{p(x, \theta)}\left[\log q\_\phi(\theta \mid x)\right] + \text{const},
 \end{aligned}$$
-where the constant does not depend on $\phi$. .bold[Neural posterior estimation] (NPE) minimizes this loss on simulated pairs.
+where the constant does not depend on $\phi$. .bold[Neural posterior estimation] (NPE) minimizes this loss.
 
 .success[
 
