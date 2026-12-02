@@ -318,11 +318,11 @@ class: middle
 
 ## Normalizing flows
 
-A Gaussian is too simple for most posteriors. A .bold[normalizing flow] maps $\theta$ to a Gaussian variable $u$ through $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
-$$u = T\_K \circ \cdots \circ T\_1(\theta), \qquad u \sim \mathcal{N}(0, I).$$
+A Gaussian is too simple for most posteriors. A .bold[normalizing flow] maps $\theta$ to a Gaussian variable $u\_K$ through $K$ invertible neural networks $T\_k$, each also taking $x$ as input,
+$$u\_K = T\_K \circ \cdots \circ T\_1(\theta), \qquad u\_K \sim \mathcal{N}(0, I).$$
 By the change of variables, its density is exact,
-$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
-with $u\_0 = \theta$ and $u\_k = T\_k(u\_{k-1})$. Samples $\theta = T\_1^{-1} \circ \cdots \circ T\_K^{-1}(u)$ run the flow backwards.
+$$\log q\_\phi(\theta \mid x) = \log \mathcal{N}(u\_K \mid 0, I) + \sum\_{k=1}^K \log \left| \det J\_{T\_k}(u\_{k-1}) \right|,$$
+with $u\_0 = \theta$ and $u\_k = T\_k(u\_{k-1})$. Samples $\theta = T\_1^{-1} \circ \cdots \circ T\_K^{-1}(u\_K)$ run the flow backwards.
 
 ---
 
