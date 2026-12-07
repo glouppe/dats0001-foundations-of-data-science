@@ -33,7 +33,7 @@ The [case study](./project/case-study.ipynb) models tides, storm surge and sea l
 
 ## Exam
 
-The oral exam on theory accounts for 60% of the grade. Its questions start from the [exam starters](https://glouppe.github.io/dats0001-foundations-of-data-science/pdf/exam-starters.pdf), with sub-questions.
+The oral exam on theory accounts for 60% of the grade. Each student draws one of the 10 [exam starters](https://glouppe.github.io/dats0001-foundations-of-data-science/pdf/exam-starters.pdf) at random, followed by sub-questions.
 
 ## Setup
 
