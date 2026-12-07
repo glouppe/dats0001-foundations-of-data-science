@@ -218,6 +218,16 @@ Prior, $\theta \sim p(\theta)$: six parameters, each uniform over a range.
 </video>
 ]
 
+???
+
+The six parameters, each uniform over its range:
+- $T\_\text{int}$, the internal temperature of the planet, from 700 to 1700 K;
+- $\log g$, the surface gravity (log10 of g in cm/s²), from 3 to 5;
+- $[\text{M}/\text{H}]$, the metallicity, the abundance of elements heavier than helium relative to the Sun (log10), from −1 to 1;
+- C/O, the ratio of carbon to oxygen, from 0.2 to 1.2;
+- $\log P\_\text{cloud}$, the pressure at the top of the cloud deck (log10 of bar), from −1.5 to 1.5;
+- $R\_P$, the radius of the planet, from 0.8 to 1.6 Jupiter radii.
+
 ---
 
 class: middle
