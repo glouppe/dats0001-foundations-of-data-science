@@ -1,13 +1,13 @@
 \documentclass[a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=0.75in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{enumitem}
 \usepackage{amsmath,amssymb}
 
 \title{DATS0001 Foundations of Data science\\[1em]
 \it Exam starters -- January 2027/August 2027}
 \author{Gilles Louppe}
-\date{\vspace{-2em}}
+\date{}
 
 \begin{document}
 
@@ -15,7 +15,7 @@
 
 \subsection*{Instructions}
 
-\begin{itemize}[itemsep=0pt]
+\begin{itemize}
     \item The evaluation is closed book.
     \item Prepare your answers on the black board.
     \item Your answers should demonstrate your understanding of the materials.
@@ -26,17 +26,17 @@
 
 \subsection*{Questions}
 
-\begin{enumerate}[label=\large\protect\textcircled{\small\arabic*}, itemsep=2pt]
-      \item Explain each step of Box's loop (build, compute, critique, repeat). Illustrate each step on a model of the course of your choice, such as the Gaussian mixture model of the penguin bills.
-      \item Define a latent variable model by its joint distribution, its marginal likelihood and its posterior. For probabilistic principal component analysis, derive the marginal likelihood $p(\mathbf{x})$ and the posterior $p(\mathbf{z} \mid \mathbf{x})$, and show that classical PCA is recovered when the noise vanishes.
-      \item Define the prediction, filtering and smoothing distributions of a state-space model. Derive the Bayes filter recursion for the filtering distributions, and the Kalman filter equations in the linear Gaussian case.
-      \item Define hidden Markov models as state-space models with a finite number of states. Derive the forward-backward algorithm, which computes their filtering and smoothing distributions, and give its cost.
-      \item State the Metropolis-Hastings algorithm. Show that its transition model satisfies detailed balance with respect to the target distribution, and that the target is therefore a stationary distribution of the chain.
-      \item Explain Hamiltonian Monte Carlo as a Metropolis-Hastings algorithm on pairs of positions and momenta. Define the joint target and the Hamiltonian $H$, describe one iteration, and explain why proposals simulated with the leapfrog integrator are accepted with high probability.
-      \item Derive the evidence lower bound of the log-likelihood of a latent variable model, and the Expectation-Maximization algorithm as its alternate maximization. Show that EM never decreases the log-likelihood. Derive the E-step and the M-step for a Gaussian mixture model.
-      \item Define variational inference as the minimization of $\mathrm{KL}(q(\mathbf{z}) \,\|\, p(\mathbf{z} \mid \mathbf{x}))$ over a variational family $\mathcal{Q}$, and derive the evidence lower bound that it maximizes instead. For a Gaussian posterior $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$, derive the optimal mean-field Gaussian approximation, and show that its variances are smaller than the marginal variances $\Sigma_{jj}$.
-      \item Explain the three steps of automatic differentiation variational inference: the map $T$ to an unconstrained space, the Gaussian variational family, and stochastic gradients by the reparameterization trick. State and prove the change of variables theorem in one dimension, and use it to write the evidence lower bound as an expectation over the unconstrained variables.
-      \item Explain why the likelihood $p(\mathbf{x} \mid \theta)$ of a simulator is intractable. Show that minimizing the expected forward divergence $\mathbb{E}_{p(\mathbf{x})}[\mathrm{KL}(p(\theta \mid \mathbf{x}) \,\|\, q_\phi(\theta \mid \mathbf{x}))]$ requires only simulated pairs $(\theta, \mathbf{x})$ (neural posterior estimation). Show that the optimal classifier between pairs drawn from $p(\theta, \mathbf{x})$ and from $p(\theta) p(\mathbf{x})$ gives the ratio $p(\mathbf{x} \mid \theta) / p(\mathbf{x})$ (neural ratio estimation).
+\begin{enumerate}[label=\large\protect\textcircled{\small\arabic*}]
+      \item Explain Box's loop. Illustrate each step on a model of the course (e.g., a Gaussian mixture model of the penguin bills).
+      \item Explain probabilistic principal component analysis as a latent variable model. Derive its marginal likelihood and its posterior, and their limit when the noise vanishes.
+      \item Define prediction, filtering and smoothing in state-space models. Derive the Bayes filter, and the Kalman filter for linear Gaussian models.
+      \item Define hidden Markov models. Derive the forward-backward algorithm for their filtering and smoothing distributions.
+      \item Explain the Metropolis-Hastings algorithm. Show that the target distribution is a stationary distribution of its Markov chain.
+      \item Explain Hamiltonian Monte Carlo as a Metropolis-Hastings algorithm on positions and momenta. Explain why its proposals are accepted with high probability.
+      \item Derive the Expectation-Maximization algorithm from the evidence lower bound, and show that it never decreases the log-likelihood. Derive its steps for a Gaussian mixture model.
+      \item Derive the evidence lower bound from $\mathrm{KL}(q(\mathbf{z}) \,\|\, p(\mathbf{z} \mid \mathbf{x}))$. Show that the mean-field approximation of a Gaussian posterior underestimates its variances.
+      \item Explain the three steps of automatic differentiation variational inference. Prove the change of variables theorem in one dimension.
+      \item Derive neural posterior estimation from the expected forward KL divergence, and neural ratio estimation from a classifier. Explain why neither evaluates the likelihood of the simulator.
 \end{enumerate}
 
 \thispagestyle{empty}
