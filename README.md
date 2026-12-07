@@ -31,6 +31,10 @@ Materials for DATS0001 Foundations of Data Science, ULiège, Fall 2026.
 
 The [case study](./project/case-study.ipynb) models tides, storm surge and sea level in the harbour of Boston. It is due on December 18, 2026, and accounts for 40% of the grade, evaluated through a 30-minute oral discussion during the January exam session.
 
+## Exam
+
+The oral exam on theory accounts for 60% of the grade. Its questions start from the [exam starters](https://glouppe.github.io/dats0001-foundations-of-data-science/pdf/exam-starters.pdf), with sub-questions.
+
 ## Setup
 
 The notebooks run in a Python environment managed by [uv](https://docs.astral.sh/uv/). Install uv:
